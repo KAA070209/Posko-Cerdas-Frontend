@@ -2,8 +2,10 @@ import { useState } from 'react'
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
 
-export default function Topbar({ query, onQueryChange, onMenu, onAssistant }) {
+export default function Topbar({ query, onQueryChange, onMenu, onAssistant, appName = 'Posko Cerdas' }) {
   const [notifOpen, setNotifOpen] = useState(false)
+  const [brandFirst, ...brandRest] = appName.trim().split(/\s+/)
+  const brandSecond = brandRest.join(' ')
 
   return (
     <header className="topbar">
@@ -16,9 +18,13 @@ export default function Topbar({ query, onQueryChange, onMenu, onAssistant }) {
           <Icon name="warehouse" size={24} filled weight={500} />
         </span>
         <span className="brand-name">
-          Posko
-          <br />
-          Cerdas
+          {brandFirst || 'Posko'}
+          {brandSecond && (
+            <>
+              <br />
+              {brandSecond}
+            </>
+          )}
         </span>
       </div>
 

@@ -37,6 +37,7 @@ body {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 button,
@@ -2851,4 +2852,346 @@ p {
   .register-success {
     padding: 30px 18px 26px;
   }
+}
+
+/* ---------- Motion / Animations ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-fade {
+  transform: none;
+}
+.reveal-scale {
+  transform: scale(0.96);
+}
+.reveal-left {
+  transform: translateX(-24px);
+}
+.reveal-right {
+  transform: translateX(24px);
+}
+.reveal-scale.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  transform: none;
+}
+
+/* Page / view transitions */
+.page-enter {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-enter-soft {
+  animation: fadeIn 0.45s ease both;
+}
+.stagger-item {
+  opacity: 0;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* Smoother interactive surfaces */
+.stat-card,
+.panel,
+.settings-card,
+.login-card,
+.login-demo,
+.lp-card,
+.lp-step,
+.lp-role-card,
+.lp-guard-card,
+.lp-compare-card,
+.lp-faq-item {
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(16, 37, 66, 0.08);
+}
+
+.panel {
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.btn,
+.lp-btn,
+.nav-item,
+.icon-btn,
+.login-google,
+.login-warga,
+.icon-slot,
+.icon-option,
+.swatch,
+.mode-card,
+.demo-row {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.btn:active,
+.lp-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.nav-item:hover {
+  transform: translateX(2px);
+}
+.nav-item.is-active:hover {
+  transform: none;
+}
+
+.table-row {
+  transition: background-color 0.15s ease;
+}
+
+.mini-item,
+.alert-item {
+  transition: background-color 0.15s ease;
+}
+
+.demo-row {
+  border-radius: 8px;
+  margin: 0 -6px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.demo-row:hover {
+  background: #f7faff;
+}
+
+/* Auth page entrance */
+.login-aside-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.login-brand,
+.login-lead,
+.login-aside-foot {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.login-lead { animation-delay: 80ms; }
+.login-aside-foot { animation-delay: 240ms; }
+
+.login-highlight {
+  opacity: 0;
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+.login-card {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 60ms;
+}
+.login-home {
+  animation: fadeIn 0.5s ease both;
+}
+.login-mobile-head {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.login-demo {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 160ms;
+}
+
+.register-success-mark {
+  animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dashboard content switch */
+.content-panel-enter {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Landing specific motion */
+.lp-hero-copy > .lp-pill {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.lp-hero-title {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 80ms;
+}
+.lp-hero-lead {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 160ms;
+}
+.lp-hero-actions {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 240ms;
+}
+.lp-trust {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 320ms;
+}
+.lp-preview {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 180ms;
+}
+.lp-preview-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.lp-preview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 36px 70px rgba(15, 37, 66, 0.2);
+}
+.lp-preview-orbit {
+  animation: softFloat 8s ease-in-out infinite;
+}
+.lp-live-dot {
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(37, 165, 106, 0.14); }
+  50% { box-shadow: 0 0 0 7px rgba(37, 165, 106, 0.08); }
+}
+
+.lp-nav a,
+.lp-nav button {
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+/* FAQ smooth open */
+.lp-faq-answer {
+  animation: fadeDown 0.25s ease both;
+}
+
+.lp-modal {
+  animation: lp-fade 0.2s ease;
+}
+.lp-modal-card {
+  animation: lp-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile nav open animation */
+@media (max-width: 1080px) {
+  .lp-nav.is-open {
+    animation: fadeDown 0.22s ease both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.notif-pop {
+  animation: fadeDown 0.18s ease both;
+  transform-origin: top right;
+}
+
+.login-demo-body {
+  animation: fadeDown 0.2s ease both;
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.search {
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.topbar {
+  transition: box-shadow 0.2s ease;
 }

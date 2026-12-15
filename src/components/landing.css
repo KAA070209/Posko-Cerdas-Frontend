@@ -1769,3 +1769,59 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Motion polish */
+.lp {
+  overflow-x: clip;
+}
+
+.lp-step:hover,
+.lp-guard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 37, 66, 0.08);
+  border-color: #cfdff3;
+}
+
+.lp-compare-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(15, 37, 66, 0.09);
+}
+
+.lp-compare-card.is-featured:hover {
+  box-shadow: 0 22px 46px rgba(26, 85, 214, 0.14);
+}
+
+.lp-transparency {
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+.lp-transparency:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(26, 85, 214, 0.08);
+}
+
+.lp-faq-question {
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.lp-faq-question:hover {
+  background: #f8fbff;
+}
+
+.lp-footer-links a,
+.lp-footer-legal a {
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+.lp-footer-links a:hover {
+  transform: translateX(2px);
+}
+
+.lp-hero-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: 8%;
+  top: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(83, 149, 255, 0.18) 0%, rgba(83, 149, 255, 0) 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}

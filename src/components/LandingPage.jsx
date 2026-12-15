@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon.jsx'
+import Reveal from './Reveal.jsx'
 import './landing.css'
 
 const features = [
@@ -449,15 +450,22 @@ export default function LandingPage({
 
         <section className="lp-section lp-section-white" id="fitur-utama">
           <div className="lp-container">
-            <SectionHead
-              eyebrow="Fitur Utama"
-              title="Dirancang untuk Kecepatan Lapangan & Akuntabilitas Penuh"
-              desc="Lima pilar teknologi yang menghubungkan lapangan darurat warga, pemasok UMKM lokal, dan kendali penuh koordinator posko."
-            />
+            <Reveal variant="fade-up">
+              <SectionHead
+                eyebrow="Fitur Utama"
+                title="Dirancang untuk Kecepatan Lapangan & Akuntabilitas Penuh"
+                desc="Lima pilar teknologi yang menghubungkan lapangan darurat warga, pemasok UMKM lokal, dan kendali penuh koordinator posko."
+              />
+            </Reveal>
 
             <div className="lp-feature-grid">
               {features.map((feature, index) => (
-                <article className="lp-card lp-feature-card" key={feature.title}>
+                <Reveal
+                  as="article"
+                  className="lp-card lp-feature-card"
+                  key={feature.title}
+                  delay={index * 90}
+                >
                   <span className="lp-icon-tile">
                     <Icon name={feature.icon} size={22} filled weight={450} />
                   </span>
@@ -465,7 +473,7 @@ export default function LandingPage({
                     <span className="lp-feature-num">{index + 1}.</span> {feature.title}
                   </h3>
                   <p className="lp-card-text">{feature.desc}</p>
-                </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -473,15 +481,22 @@ export default function LandingPage({
 
         <section className="lp-section lp-section-soft" id="cara-kerja">
           <div className="lp-container">
-            <SectionHead
-              eyebrow="Cara Kerja"
-              title="Alur Koordinasi 4 Langkah yang Sederhana"
-              desc="Dari laporan warga di lapangan hingga bukti distribusi, semua terlihat dalam satu alur kerja yang terintegrasi dan dapat dipertanggungjawabkan."
-            />
+            <Reveal variant="fade-up">
+              <SectionHead
+                eyebrow="Cara Kerja"
+                title="Alur Koordinasi 4 Langkah yang Sederhana"
+                desc="Dari laporan warga di lapangan hingga bukti distribusi, semua terlihat dalam satu alur kerja yang terintegrasi dan dapat dipertanggungjawabkan."
+              />
+            </Reveal>
 
             <div className="lp-step-grid">
               {steps.map((step, index) => (
-                <article className="lp-step" key={step.title}>
+                <Reveal
+                  as="article"
+                  className="lp-step"
+                  key={step.title}
+                  delay={index * 100}
+                >
                   <div className="lp-step-top">
                     <span className="lp-icon-tile">
                       <Icon name={step.icon} size={22} filled weight={450} />
@@ -490,7 +505,7 @@ export default function LandingPage({
                   </div>
                   <h3 className="lp-step-title">{step.title}</h3>
                   <p className="lp-card-text">{step.desc}</p>
-                </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -498,21 +513,28 @@ export default function LandingPage({
 
         <section className="lp-section lp-section-white" id="ekosistem">
           <div className="lp-container">
-            <SectionHead
-              eyebrow="Ekosistem Peran"
-              title="Satu Platform untuk Seluruh Pihak Terkait"
-              desc="Setiap peran memiliki antarmuka dan hak akses yang disesuaikan agar koordinasi berjalan tanpa tumpang tindih."
-            />
+            <Reveal variant="fade-up">
+              <SectionHead
+                eyebrow="Ekosistem Peran"
+                title="Satu Platform untuk Seluruh Pihak Terkait"
+                desc="Setiap peran memiliki antarmuka dan hak akses yang disesuaikan agar koordinasi berjalan tanpa tumpang tindih."
+              />
+            </Reveal>
 
             <div className="lp-role-grid">
-              {roles.map((role) => (
-                <article className="lp-card lp-role-card" key={role.title}>
+              {roles.map((role, index) => (
+                <Reveal
+                  as="article"
+                  className="lp-card lp-role-card"
+                  key={role.title}
+                  delay={index * 80}
+                >
                   <span className="lp-icon-tile is-soft">
                     <Icon name={role.icon} size={22} filled weight={450} />
                   </span>
                   <h3 className="lp-role-title">{role.title}</h3>
                   <p className="lp-card-text">{role.desc}</p>
-                </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -520,14 +542,16 @@ export default function LandingPage({
 
         <section className="lp-section lp-section-soft" id="perbandingan">
           <div className="lp-container">
-            <SectionHead
-              eyebrow="Perbandingan Pendekatan"
-              title="Mengapa Posko Cerdas?"
-              desc="Mengubah hambatan koordinasi manual dan pendanaan lambat saat tanggap darurat."
-            />
+            <Reveal variant="fade-up">
+              <SectionHead
+                eyebrow="Perbandingan Pendekatan"
+                title="Mengapa Posko Cerdas?"
+                desc="Mengubah hambatan koordinasi manual dan pendanaan lambat saat tanggap darurat."
+              />
+            </Reveal>
 
             <div className="lp-compare-grid">
-              <article className="lp-compare-card">
+              <Reveal as="article" className="lp-compare-card" variant="left">
                 <div className="lp-compare-head">
                   <div>
                     <p className="lp-compare-title">Pendekatan Konvensional</p>
@@ -550,9 +574,9 @@ export default function LandingPage({
                     </div>
                   ))}
                 </div>
-              </article>
+              </Reveal>
 
-              <article className="lp-compare-card is-featured">
+              <Reveal as="article" className="lp-compare-card is-featured" variant="right" delay={120}>
                 <div className="lp-compare-head">
                   <div>
                     <p className="lp-compare-title">Posko Cerdas</p>
@@ -575,66 +599,82 @@ export default function LandingPage({
                     </div>
                   ))}
                 </div>
-              </article>
+              </Reveal>
             </div>
           </div>
         </section>
 
         <section className="lp-section lp-section-white" id="keamanan">
           <div className="lp-container">
-            <SectionHead
-              eyebrow="Kendali Manusia & Anggaran Otonom"
-              title="Keamanan & Kendali Penuh di Tangan Manusia"
-              desc="Pendekatan berlapis: manusia tetap mengendalikan setiap keputusan, sementara AI mempercepat kerja."
-            />
+            <Reveal variant="fade-up">
+              <SectionHead
+                eyebrow="Kendali Manusia & Anggaran Otonom"
+                title="Keamanan & Kendali Penuh di Tangan Manusia"
+                desc="Pendekatan berlapis: manusia tetap mengendalikan setiap keputusan, sementara AI mempercepat kerja."
+              />
+            </Reveal>
 
             <div className="lp-guard-grid">
-              {guards.map((guard) => (
-                <article className="lp-guard-card" key={guard.key}>
+              {guards.map((guard, index) => (
+                <Reveal
+                  as="article"
+                  className="lp-guard-card"
+                  key={guard.key}
+                  delay={index * 90}
+                >
                   <span className="lp-guard-key">{guard.key}</span>
                   <span className="lp-guard-icon">
                     <Icon name={guard.icon} size={19} weight={500} />
                   </span>
                   <h3 className="lp-guard-title">{guard.title}</h3>
                   <p className="lp-card-text">{guard.desc}</p>
-                </article>
+                </Reveal>
               ))}
             </div>
 
-            <div className="lp-transparency">
-              <span className="lp-transparency-icon">
-                <Icon name="verified_user" size={24} filled weight={500} />
-              </span>
-              <div className="lp-transparency-copy">
-                <p className="lp-transparency-title">Transparansi &amp; Skala Simulasi</p>
-                <p className="lp-transparency-text">
-                  Posko Cerdas diuji dalam skenario bencana terukur: 4 posko, 12 relawan, dan
-                  pendanaan UMKM lokal. Seluruh transaksi terekam di audit trail sehingga tidak ada
-                  yang bisa diubah diam-diam.
-                </p>
+            <Reveal variant="fade-up" delay={120}>
+              <div className="lp-transparency">
+                <span className="lp-transparency-icon">
+                  <Icon name="verified_user" size={24} filled weight={500} />
+                </span>
+                <div className="lp-transparency-copy">
+                  <p className="lp-transparency-title">Transparansi &amp; Skala Simulasi</p>
+                  <p className="lp-transparency-text">
+                    Posko Cerdas diuji dalam skenario bencana terukur: 4 posko, 12 relawan, dan
+                    pendanaan UMKM lokal. Seluruh transaksi terekam di audit trail sehingga tidak ada
+                    yang bisa diubah diam-diam.
+                  </p>
+                </div>
+                <div className="lp-transparency-stats">
+                  <span><strong>4</strong> Posko</span>
+                  <span><strong>12</strong> Relawan</span>
+                  <span><strong>6</strong> UMKM</span>
+                </div>
               </div>
-              <div className="lp-transparency-stats">
-                <span><strong>4</strong> Posko</span>
-                <span><strong>12</strong> Relawan</span>
-                <span><strong>6</strong> UMKM</span>
-              </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         <section className="lp-section lp-section-soft" id="faq">
           <div className="lp-container">
-            <SectionHead
-              eyebrow="FAQ"
-              title="Pertanyaan yang Sering Diajukan"
-              desc="Jawaban singkat untuk hal-hal yang paling sering ditanyakan koordinator dan warga."
-            />
+            <Reveal variant="fade-up">
+              <SectionHead
+                eyebrow="FAQ"
+                title="Pertanyaan yang Sering Diajukan"
+                desc="Jawaban singkat untuk hal-hal yang paling sering ditanyakan koordinator dan warga."
+              />
+            </Reveal>
 
             <div className="lp-faq-grid">
               {faqs.map((item, index) => {
                 const isOpen = openFaq === index
                 return (
-                  <article className={`lp-faq-item ${isOpen ? 'is-open' : ''}`} key={item.q}>
+                  <Reveal
+                    as="article"
+                    className={`lp-faq-item ${isOpen ? 'is-open' : ''}`}
+                    key={item.q}
+                    delay={index * 70}
+                  >
                     <button
                       type="button"
                       className="lp-faq-question"
@@ -645,7 +685,7 @@ export default function LandingPage({
                       <Icon name={isOpen ? 'remove' : 'add'} size={19} weight={500} />
                     </button>
                     {isOpen && <p className="lp-faq-answer">{item.a}</p>}
-                  </article>
+                  </Reveal>
                 )
               })}
             </div>
@@ -654,25 +694,27 @@ export default function LandingPage({
 
         <section className="lp-cta-wrap">
           <div className="lp-container">
-            <div className="lp-cta">
-              <div className="lp-cta-copy">
-                <h2 className="lp-cta-title">Siap Mempercepat Koordinasi Posko &amp; Pendanaan Lokal?</h2>
-                <p className="lp-cta-text">
-                  Coba simulasi dashboard Posko Cerdas atau kirim laporan kebutuhan warga sekarang
-                  juga.
-                </p>
+            <Reveal variant="scale">
+              <div className="lp-cta">
+                <div className="lp-cta-copy">
+                  <h2 className="lp-cta-title">Siap Mempercepat Koordinasi Posko &amp; Pendanaan Lokal?</h2>
+                  <p className="lp-cta-text">
+                    Coba simulasi dashboard Posko Cerdas atau kirim laporan kebutuhan warga sekarang
+                    juga.
+                  </p>
+                </div>
+                <div className="lp-cta-actions">
+                  <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={onLogin}>
+                    <Icon name="grid_view" size={18} weight={500} />
+                    Coba Demo Dashboard
+                  </button>
+                  <button type="button" className="lp-btn lp-btn-light lp-btn-lg" onClick={openReport}>
+                    <Icon name="campaign" size={18} weight={500} />
+                    Lapor Kebutuhan
+                  </button>
+                </div>
               </div>
-              <div className="lp-cta-actions">
-                <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={onLogin}>
-                  <Icon name="grid_view" size={18} weight={500} />
-                  Coba Demo Dashboard
-                </button>
-                <button type="button" className="lp-btn lp-btn-light lp-btn-lg" onClick={openReport}>
-                  <Icon name="campaign" size={18} weight={500} />
-                  Lapor Kebutuhan
-                </button>
-              </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>

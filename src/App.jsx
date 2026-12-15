@@ -104,36 +104,42 @@ export default function App() {
   if (!user) {
     if (authView === 'landing') {
       return (
-        <LandingPage
-          appName={settings.identity.appName}
-          onLogin={showLogin}
-          onRegister={showRegister}
-        />
+        <div className="page-enter-soft" key="landing">
+          <LandingPage
+            appName={settings.identity.appName}
+            onLogin={showLogin}
+            onRegister={showRegister}
+          />
+        </div>
       )
     }
 
     if (authView === 'register') {
       return (
-        <RegisterPage
-          onBackToLogin={showLogin}
-          onHome={showLanding}
-          appName={settings.identity.appName}
-        />
+        <div className="page-enter-soft" key="register">
+          <RegisterPage
+            onBackToLogin={showLogin}
+            onHome={showLanding}
+            appName={settings.identity.appName}
+          />
+        </div>
       )
     }
 
     return (
-      <LoginPage
-        onLogin={handleLogin}
-        onRegister={showRegister}
-        onHome={showLanding}
-        appName={settings.identity.appName}
-      />
+      <div className="page-enter-soft" key="login">
+        <LoginPage
+          onLogin={handleLogin}
+          onRegister={showRegister}
+          onHome={showLanding}
+          appName={settings.identity.appName}
+        />
+      </div>
     )
   }
 
   return (
-    <div className="app">
+    <div className="app page-enter-soft">
       <Topbar
         query={query}
         onQueryChange={setQuery}
@@ -154,56 +160,64 @@ export default function App() {
         />
 
         <main className="content">
-          {active === 'pengaturan' ? (
-            <SettingsPage
-              settings={settings}
-              onSave={handleSaveSettings}
-              onReset={handleResetSettings}
-              notify={notify}
-            />
-          ) : active === 'pemasok' ? (
-            <KatalogPemasokPage query={query} onQueryChange={setQuery} notify={notify} />
-          ) : (
-            <>
-              <div className="page-head">
-                <div>
-                  <h1 className="page-title">Dashboard Admin &amp; Data Master</h1>
-                  <p className="page-subtitle">
-                    Pengelolaan data posko, stok logistik, relawan, pemasok UMKM lokal, dan
-                    pengguna sistem.
-                  </p>
+          <div key={active} className="content-panel-enter">
+            {active === 'pengaturan' ? (
+              <SettingsPage
+                settings={settings}
+                onSave={handleSaveSettings}
+                onReset={handleResetSettings}
+                notify={notify}
+              />
+            ) : active === 'pemasok' ? (
+              <KatalogPemasokPage query={query} onQueryChange={setQuery} notify={notify} />
+            ) : (
+              <>
+                <div className="page-head">
+                  <div>
+                    <h1 className="page-title">Dashboard Admin &amp; Data Master</h1>
+                    <p className="page-subtitle">
+                      Pengelolaan data posko, stok logistik, relawan, pemasok UMKM lokal, dan
+                      pengguna sistem.
+                    </p>
+                  </div>
+                  <div className="page-actions">
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={() => notify('Membuka Audit Log Sistem')}
+                    >
+                      <Icon name="history" size={18} weight={450} />
+                      Audit Log Sistem
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => notify('Membuka formulir data baru')}
+                    >
+                      <Icon name="add" size={19} weight={600} />
+                      Tambah Data Baru
+                    </button>
+                  </div>
                 </div>
-                <div className="page-actions">
-                  <button
-                    type="button"
-                    className="btn btn-outline"
-                    onClick={() => notify('Membuka Audit Log Sistem')}
-                  >
-                    <Icon name="history" size={18} weight={450} />
-                    Audit Log Sistem
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => notify('Membuka formulir data baru')}
-                  >
-                    <Icon name="add" size={19} weight={600} />
-                    Tambah Data Baru
-                  </button>
-                </div>
-              </div>
 
-              <section className="stats-grid">
-                {stats.map((stat) => (
-                  <StatCard key={stat.id} stat={stat} />
-                ))}
-              </section>
+                <section className="stats-grid">
+                  {stats.map((stat, index) => (
+                    <div
+                      key={stat.id}
+                      className="stagger-item"
+                      style={{ '--stagger-delay': `${index * 70}ms` }}
+                    >
+                      <StatCard stat={stat} />
+                    </div>
+                  ))}
+                </section>
 
-              <MasterTable query={query} onAction={notify} />
+                <MasterTable query={query} onAction={notify} />
 
-              <BottomPanels onAction={notify} onOpenCatalog={() => handleNavigate('pemasok')} />
-            </>
-          )}
+                <BottomPanels onAction={notify} onOpenCatalog={() => handleNavigate('pemasok')} />
+              </>
+            )}
+          </div>
         </main>
       </div>
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+﻿import { useCallback, useEffect, useRef, useState } from 'react'
 import Sidebar from './components/Sidebar.jsx'
 import Topbar from './components/Topbar.jsx'
 import StatCard from './components/StatCard.jsx'
@@ -41,10 +41,10 @@ export default function App() {
     document.title = user
       ? settings.identity.appName
       : authView === 'register'
-        ? `Daftar • ${settings.identity.appName}`
+        ? `Daftar â€¢ ${settings.identity.appName}`
         : authView === 'login'
-          ? `Masuk • ${settings.identity.appName}`
-          : `${settings.identity.appName} — Koordinasi Bantuan Bencana & Pendanaan UMKM Lokal`
+          ? `Masuk â€¢ ${settings.identity.appName}`
+          : `${settings.identity.appName} â€” Koordinasi Bantuan Bencana & Pendanaan UMKM Lokal`
   }, [settings, user, authView])
 
   const handleNavigate = (id) => {
@@ -201,12 +201,8 @@ export default function App() {
                 </div>
 
                 <section className="stats-grid">
-                  {stats.map((stat, index) => (
-                    <div
-                      key={stat.id}
-                      className="stagger-item"
-                      style={{ '--stagger-delay': `${index * 70}ms` }}
-                    >
+                  {stats.map((stat) => (
+                    <div key={stat.id} className="stagger-item">
                       <StatCard stat={stat} />
                     </div>
                   ))}
@@ -227,3 +223,4 @@ export default function App() {
     </div>
   )
 }
+

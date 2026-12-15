@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import Icon from './Icon.jsx'
 import Reveal from './Reveal.jsx'
 import './landing.css'
@@ -27,7 +27,7 @@ const features = [
   {
     icon: 'receipt_long',
     title: 'Jejak Agen & Bukti Donasi (Ledger) yang Dapat Diaudit',
-    desc: 'Semua keputusan agen dan transaksi UMKM tercatat dalam ledger transparan — dapat diperiksa kapan pun.',
+    desc: 'Semua keputusan agen dan transaksi UMKM tercatat dalam ledger transparan â€” dapat diperiksa kapan pun.',
   },
 ]
 
@@ -35,7 +35,7 @@ const steps = [
   {
     icon: 'campaign',
     title: 'Warga Melapor Tanpa Login',
-    desc: 'Warga mengirim laporan kebutuhan lewat formulir publik. Agen AI merangkumnya — tanpa perlu akun, tanpa perlu antre.',
+    desc: 'Warga mengirim laporan kebutuhan lewat formulir publik. Agen AI merangkumnya â€” tanpa perlu akun, tanpa perlu antre.',
   },
   {
     icon: 'auto_awesome',
@@ -143,7 +143,7 @@ const faqs = [
   },
   {
     q: 'Bagaimana jika AI salah memetakan laporan?',
-    a: 'Laporan yang dinilai ambigu ditandai “Butuh Peninjauan” dan harus diverifikasi koordinator sebelum diproses lebih lanjut.',
+    a: 'Laporan yang dinilai ambigu ditandai â€œButuh Peninjauanâ€ dan harus diverifikasi koordinator sebelum diproses lebih lanjut.',
   },
   {
     q: 'Apakah sistem tetap bisa diakses saat internet lemah?',
@@ -391,7 +391,7 @@ export default function LandingPage({
                   <div className="lp-preview-meta">
                     <p className="lp-preview-title">Antrean Pendanaan Koordinator</p>
                     <p className="lp-preview-sub">
-                      Posko Utama Sektor A <span>•</span>{' '}
+                      Posko Utama Sektor A <span>â€¢</span>{' '}
                       <span className="lp-live">
                         <span className="lp-live-dot" aria-hidden="true" />
                         Real-time
@@ -421,8 +421,8 @@ export default function LandingPage({
                 <div className="lp-order">
                   <div className="lp-order-top">
                     <div>
-                      <p className="lp-order-label">PO-UMKM-128 • Warung Bu Sari</p>
-                      <p className="lp-order-detail">18 L × Rp 6.500 + Biaya Antar Rp 13.000</p>
+                      <p className="lp-order-label">PO-UMKM-128 â€¢ Warung Bu Sari</p>
+                      <p className="lp-order-detail">18 L Ã— Rp 6.500 + Biaya Antar Rp 13.000</p>
                     </div>
                     <p className="lp-order-price">Rp 130.000</p>
                   </div>
@@ -464,7 +464,7 @@ export default function LandingPage({
                   as="article"
                   className="lp-card lp-feature-card"
                   key={feature.title}
-                  delay={index * 90}
+                 
                 >
                   <span className="lp-icon-tile">
                     <Icon name={feature.icon} size={22} filled weight={450} />
@@ -495,7 +495,7 @@ export default function LandingPage({
                   as="article"
                   className="lp-step"
                   key={step.title}
-                  delay={index * 100}
+                 
                 >
                   <div className="lp-step-top">
                     <span className="lp-icon-tile">
@@ -527,7 +527,7 @@ export default function LandingPage({
                   as="article"
                   className="lp-card lp-role-card"
                   key={role.title}
-                  delay={index * 80}
+                 
                 >
                   <span className="lp-icon-tile is-soft">
                     <Icon name={role.icon} size={22} filled weight={450} />
@@ -576,7 +576,7 @@ export default function LandingPage({
                 </div>
               </Reveal>
 
-              <Reveal as="article" className="lp-compare-card is-featured" variant="right" delay={120}>
+              <Reveal as="article" className="lp-compare-card is-featured" variant="right">
                 <div className="lp-compare-head">
                   <div>
                     <p className="lp-compare-title">Posko Cerdas</p>
@@ -620,7 +620,7 @@ export default function LandingPage({
                   as="article"
                   className="lp-guard-card"
                   key={guard.key}
-                  delay={index * 90}
+                 
                 >
                   <span className="lp-guard-key">{guard.key}</span>
                   <span className="lp-guard-icon">
@@ -632,7 +632,7 @@ export default function LandingPage({
               ))}
             </div>
 
-            <Reveal variant="fade-up" delay={120}>
+            <Reveal variant="fade-up">
               <div className="lp-transparency">
                 <span className="lp-transparency-icon">
                   <Icon name="verified_user" size={24} filled weight={500} />
@@ -673,7 +673,7 @@ export default function LandingPage({
                     as="article"
                     className={`lp-faq-item ${isOpen ? 'is-open' : ''}`}
                     key={item.q}
-                    delay={index * 70}
+                   
                   >
                     <button
                       type="button"
@@ -738,7 +738,7 @@ export default function LandingPage({
               </p>
               <div className="lp-footer-badge">
                 <Icon name="lock" size={15} weight={500} />
-                Akses terenkripsi • Standar darurat nasional
+                Akses terenkripsi â€¢ Standar darurat nasional
               </div>
             </div>
 
@@ -759,7 +759,7 @@ export default function LandingPage({
           </div>
 
           <div className="lp-footer-bottom">
-            <p>© {year} {brandName}. Seluruh hak cipta dilindungi.</p>
+            <p>Â© {year} {brandName}. Seluruh hak cipta dilindungi.</p>
             <div className="lp-footer-legal">
               <a href="#beranda">Kebijakan Privasi</a>
               <a href="#beranda">Syarat &amp; Ketentuan</a>
@@ -890,3 +890,4 @@ export default function LandingPage({
     </div>
   )
 }
+

@@ -2862,8 +2862,8 @@ html {
 
 @keyframes fadeUp {
   from {
-    opacity: 0;
-    transform: translateY(18px);
+    opacity: 1;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -2927,11 +2927,11 @@ html {
 
 /* Scroll reveal */
 .reveal {
-  opacity: 0;
-  transform: translateY(20px);
+  opacity: 1;
+  transform: translateY(10px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -2943,13 +2943,13 @@ html {
   transform: none;
 }
 .reveal-scale {
-  transform: scale(0.96);
+  transform: scale(0.985);
 }
 .reveal-left {
-  transform: translateX(-24px);
+  transform: translateX(-12px);
 }
 .reveal-right {
-  transform: translateX(24px);
+  transform: translateX(12px);
 }
 .reveal-scale.is-visible,
 .reveal-left.is-visible,
@@ -2965,9 +2965,7 @@ html {
   animation: fadeIn 0.45s ease both;
 }
 .stagger-item {
-  opacity: 0;
-  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--stagger-delay, 0ms);
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Smoother interactive surfaces */
@@ -3060,18 +3058,15 @@ html {
 .login-aside-foot {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.login-lead { animation-delay: 80ms; }
-.login-aside-foot { animation-delay: 240ms; }
+.login-lead { animation-delay: 0ms; }
+.login-aside-foot { animation-delay: 0ms; }
 
 .login-highlight {
-  opacity: 0;
-  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--stagger-delay, 0ms);
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .login-card {
   animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 60ms;
 }
 .login-home {
   animation: fadeIn 0.5s ease both;
@@ -3081,7 +3076,6 @@ html {
 }
 .login-demo {
   animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 160ms;
 }
 
 .register-success-mark {
@@ -3097,25 +3091,20 @@ html {
 .lp-hero-copy > .lp-pill {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.lp-hero-title {
+ .lp-hero-title {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 80ms;
 }
-.lp-hero-lead {
+ .lp-hero-lead {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 160ms;
 }
-.lp-hero-actions {
+ .lp-hero-actions {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 240ms;
 }
-.lp-trust {
+ .lp-trust {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 320ms;
 }
-.lp-preview {
+ .lp-preview {
   animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 180ms;
 }
 .lp-preview-card {
   transition: transform 0.35s ease, box-shadow 0.35s ease;

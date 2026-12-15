@@ -37,12 +37,8 @@ export default function AuthAside({ brandName = 'Posko Cerdas' }) {
       </p>
 
       <ul className="login-highlights">
-        {highlights.map((item, index) => (
-          <li
-            key={item.title}
-            className="login-highlight"
-            style={{ '--stagger-delay': `${140 + index * 100}ms` }}
-          >
+        {highlights.map((item) => (
+          <li key={item.title} className="login-highlight">
             <span className="login-highlight-icon">
               <Icon name={item.icon} size={20} weight={460} />
             </span>

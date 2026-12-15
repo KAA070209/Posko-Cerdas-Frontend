@@ -2,13 +2,13 @@ import { pemasokTerbaru, peringatanStok } from '../data.js'
 import Icon from './Icon.jsx'
 import StatusPill from './StatusPill.jsx'
 
-export default function BottomPanels({ onAction }) {
+export default function BottomPanels({ onAction, onOpenCatalog }) {
   return (
     <div className="bottom-grid">
       <section className="panel">
         <header className="panel-head">
           <h2 className="panel-title">Pemasok UMKM Terbaru</h2>
-          <button type="button" className="link" onClick={() => onAction('Membuka katalog UMKM')}>
+          <button type="button" className="link" onClick={onOpenCatalog}>
             Kelola Katalog UMKM <Icon name="arrow_forward" size={17} />
           </button>
         </header>

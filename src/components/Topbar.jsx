@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
 
-export default function Topbar({ query, onQueryChange, onMenu, onAssistant, appName = 'Posko Cerdas' }) {
+export default function Topbar({ query, onQueryChange, onMenu, onAssistant, appName = 'Posko Cerdas', user }) {
   const [notifOpen, setNotifOpen] = useState(false)
   const [brandFirst, ...brandRest] = appName.trim().split(/\s+/)
   const brandSecond = brandRest.join(' ')
@@ -68,7 +68,9 @@ export default function Topbar({ query, onQueryChange, onMenu, onAssistant, appN
             </div>
           )}
         </div>
-        <Avatar className="topbar-avatar" />
+        <span className="topbar-user" title={user ? `${user.name} — ${user.roleLabel}` : ''}>
+          <Avatar className="topbar-avatar" />
+        </span>
       </div>
     </header>
   )

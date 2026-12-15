@@ -5,11 +5,18 @@ import StatCard from './components/StatCard.jsx'
 import MasterTable from './components/MasterTable.jsx'
 import BottomPanels from './components/BottomPanels.jsx'
 import SettingsPage from './components/SettingsPage.jsx'
+import KatalogPemasokPage from './components/KatalogPemasokPage.jsx'
+import LandingPage from './components/LandingPage.jsx'
+import LoginPage from './components/LoginPage.jsx'
+import RegisterPage from './components/RegisterPage.jsx'
 import Icon from './components/Icon.jsx'
 import { stats } from './data.js'
 import { clearSettings, loadSettings, saveSettings, themeById } from './settings.js'
+import { clearSession, loadSession, saveSession } from './auth.js'
 
 export default function App() {
+  const [user, setUser] = useState(loadSession)
+  const [authView, setAuthView] = useState('landing')
   const [active, setActive] = useState('ringkasan')
   const [query, setQuery] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -31,13 +38,19 @@ export default function App() {
     root.style.setProperty('--blue', theme.accent)
     root.style.setProperty('--blue-dark', theme.dark)
     root.style.setProperty('--blue-soft', theme.soft)
-    document.title = settings.identity.appName
-  }, [settings])
+    document.title = user
+      ? settings.identity.appName
+      : authView === 'register'
+        ? `Daftar • ${settings.identity.appName}`
+        : authView === 'login'
+          ? `Masuk • ${settings.identity.appName}`
+          : `${settings.identity.appName} — Koordinasi Bantuan Bencana & Pendanaan UMKM Lokal`
+  }, [settings, user, authView])
 
   const handleNavigate = (id) => {
     setActive(id)
     setSidebarOpen(false)
-    if (id !== 'ringkasan' && id !== 'pengaturan') {
+    if (id !== 'ringkasan' && id !== 'pengaturan' && id !== 'pemasok') {
       notify(`Menu ${id} sedang disiapkan pada prototipe ini`)
     }
   }
@@ -54,6 +67,71 @@ export default function App() {
     notify('Pengaturan dikembalikan ke nilai default')
   }
 
+  const handleLogin = (account, remember) => {
+    saveSession(account, remember)
+    setUser(account)
+    setAuthView('login')
+    setActive('ringkasan')
+    setQuery('')
+    window.scrollTo(0, 0)
+  }
+
+  const handleLogout = () => {
+    clearSession()
+    setUser(null)
+    setAuthView('landing')
+    setActive('ringkasan')
+    setSidebarOpen(false)
+    setToast('')
+    window.scrollTo(0, 0)
+  }
+
+  const showRegister = () => {
+    setAuthView('register')
+    window.scrollTo(0, 0)
+  }
+
+  const showLogin = () => {
+    setAuthView('login')
+    window.scrollTo(0, 0)
+  }
+
+  const showLanding = () => {
+    setAuthView('landing')
+    window.scrollTo(0, 0)
+  }
+
+  if (!user) {
+    if (authView === 'landing') {
+      return (
+        <LandingPage
+          appName={settings.identity.appName}
+          onLogin={showLogin}
+          onRegister={showRegister}
+        />
+      )
+    }
+
+    if (authView === 'register') {
+      return (
+        <RegisterPage
+          onBackToLogin={showLogin}
+          onHome={showLanding}
+          appName={settings.identity.appName}
+        />
+      )
+    }
+
+    return (
+      <LoginPage
+        onLogin={handleLogin}
+        onRegister={showRegister}
+        onHome={showLanding}
+        appName={settings.identity.appName}
+      />
+    )
+  }
+
   return (
     <div className="app">
       <Topbar
@@ -62,6 +140,7 @@ export default function App() {
         onMenu={() => setSidebarOpen(true)}
         onAssistant={() => notify('Membuka Asisten AI Posko Cerdas')}
         appName={settings.identity.appName}
+        user={user}
       />
 
       <div className="shell">
@@ -70,6 +149,8 @@ export default function App() {
           onNavigate={handleNavigate}
           open={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
+          user={user}
+          onLogout={handleLogout}
         />
 
         <main className="content">
@@ -80,6 +161,8 @@ export default function App() {
               onReset={handleResetSettings}
               notify={notify}
             />
+          ) : active === 'pemasok' ? (
+            <KatalogPemasokPage query={query} onQueryChange={setQuery} notify={notify} />
           ) : (
             <>
               <div className="page-head">
@@ -118,7 +201,7 @@ export default function App() {
 
               <MasterTable query={query} onAction={notify} />
 
-              <BottomPanels onAction={notify} />
+              <BottomPanels onAction={notify} onOpenCatalog={() => handleNavigate('pemasok')} />
             </>
           )}
         </main>

@@ -16,7 +16,7 @@ const footerMenu = [
   { id: 'pengaturan', label: 'Pengaturan Sistem', icon: 'settings' },
 ]
 
-export default function Sidebar({ active, onNavigate, open, onClose }) {
+export default function Sidebar({ active, onNavigate, open, onClose, user, onLogout }) {
   return (
     <>
       <div className={`sidebar-scrim ${open ? 'is-open' : ''}`} onClick={onClose} />
@@ -24,8 +24,10 @@ export default function Sidebar({ active, onNavigate, open, onClose }) {
         <div className="profile-card">
           <Avatar className="profile-avatar" />
           <div className="profile-meta">
-            <span className="profile-name">Admin System</span>
-            <span className="profile-role">Akses Penuh • Data Master</span>
+            <span className="profile-name">{user?.name ?? 'Tamu'}</span>
+            <span className="profile-role">
+              {user ? `${user.roleLabel} • ${user.scope}` : 'Belum masuk'}
+            </span>
           </div>
         </div>
 
@@ -58,6 +60,12 @@ export default function Sidebar({ active, onNavigate, open, onClose }) {
               <span>{item.label}</span>
             </button>
           ))}
+          {onLogout && (
+            <button type="button" className="nav-item nav-item-logout" onClick={onLogout}>
+              <Icon name="logout" size={20} weight={460} />
+              <span>Keluar</span>
+            </button>
+          )}
         </div>
       </aside>
     </>

@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { relawanManajemenRows, relawanManajemenTotal } from '../data.js'
 import ActionMenu from './ActionMenu.jsx'
 import Icon from './Icon.jsx'

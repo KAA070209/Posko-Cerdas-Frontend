@@ -4042,3 +4042,104 @@ html {
     gap: 6px;
   }
 }
+/* Relawan */
+.relawan-filters {
+  margin-top: 16px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px 18px;
+  align-items: end;
+}
+
+.relawan-filters .field {
+  min-width: 0;
+}
+
+.relawan-panel-head {
+  align-items: baseline;
+}
+
+.relawan-panel-meta {
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.relawan-table {
+  min-width: 980px;
+}
+
+.relawan-table tbody td {
+  vertical-align: middle;
+}
+
+.relawan-name-cell {
+  min-width: 210px;
+}
+
+.relawan-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.relawan-contact {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.relawan-role-cell {
+  min-width: 180px;
+}
+
+.relawan-role {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.relawan-skill {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.relawan-posko {
+  font-size: 13.5px;
+  color: #475569;
+  min-width: 180px;
+}
+
+.relawan-status-stack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.relawan-last {
+  font-size: 13px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .relawan-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .relawan-filters {
+    grid-template-columns: 1fr;
+  }
+  .relawan-panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

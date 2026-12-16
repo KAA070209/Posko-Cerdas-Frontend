@@ -10,6 +10,7 @@ import KatalogPemasokPage from './components/KatalogPemasokPage.jsx'
 import StokLogistikPage from './components/StokLogistikPage.jsx'
 import PenggunaPeranPage from './components/PenggunaPeranPage.jsx'
 import ManajemenPoskoPage from './components/ManajemenPoskoPage.jsx'
+import RelawanPage from './components/RelawanPage.jsx'
 import AuditLogPage from './components/AuditLogPage.jsx'
 import LandingPage from './components/LandingPage.jsx'
 import LoginPage from './components/LoginPage.jsx'
@@ -63,6 +64,7 @@ export default function App() {
       id !== 'stok' &&
       id !== 'pengguna' &&
       id !== 'posko' &&
+      id !== 'relawan' &&
       id !== 'audit'
     ) {
       notify(`Menu ${id} sedang disiapkan pada prototipe ini`)
@@ -204,6 +206,8 @@ export default function App() {
               <PenggunaPeranPage query={query} onQueryChange={setQuery} notify={notify} />
             ) : active === 'posko' ? (
               <ManajemenPoskoPage query={query} onQueryChange={setQuery} notify={notify} />
+            ) : active === 'relawan' ? (
+              <RelawanPage query={query} onQueryChange={setQuery} notify={notify} />
             ) : active === 'audit' ? (
               <AuditLogPage query={query} onQueryChange={setQuery} notify={notify} />
             ) : (

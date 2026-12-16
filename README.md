@@ -32,6 +32,7 @@ npm run preview
 - Panel Pemasok UMKM Terbaru dan Peringatan Ambang Stok Minimum.
 - Halaman Katalog Pemasok UMKM dengan filter kategori/status dan ekspor CSV.
 - Halaman Pengaturan Sistem (identitas aplikasi, ikon, tema warna, parameter AI, integrasi).
+- Halaman Panduan Admin: alur kerja singkat, panduan per modul yang dapat dicari/filter, peran & hak akses, FAQ, glosarium, serta unduhan panduan Markdown.
 - Layout responsif (sidebar off-canvas di layar kecil, tabel dapat digeser horizontal).
 
 ## Akun demo (password dummy)
@@ -71,6 +72,7 @@ src/
     Avatar.jsx
     KatalogPemasokPage.jsx
     SettingsPage.jsx
+    PanduanAdminPage.jsx
 ```
 
 ## Catatan

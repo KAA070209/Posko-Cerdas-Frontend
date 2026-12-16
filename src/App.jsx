@@ -12,6 +12,7 @@ import PenggunaPeranPage from './components/PenggunaPeranPage.jsx'
 import ManajemenPoskoPage from './components/ManajemenPoskoPage.jsx'
 import RelawanPage from './components/RelawanPage.jsx'
 import AuditLogPage from './components/AuditLogPage.jsx'
+import PanduanAdminPage from './components/PanduanAdminPage.jsx'
 import LandingPage from './components/LandingPage.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import RegisterPage from './components/RegisterPage.jsx'
@@ -65,7 +66,8 @@ export default function App() {
       id !== 'pengguna' &&
       id !== 'posko' &&
       id !== 'relawan' &&
-      id !== 'audit'
+      id !== 'audit' &&
+      id !== 'panduan'
     ) {
       notify(`Menu ${id} sedang disiapkan pada prototipe ini`)
     }
@@ -185,7 +187,16 @@ export default function App() {
 
         <main className="content">
           <div key={active} className="content-panel-enter">
-            {active === 'pengaturan' ? (
+            {active === 'panduan' ? (
+              <PanduanAdminPage
+                query={query}
+                onQueryChange={setQuery}
+                onNavigate={handleNavigate}
+                notify={notify}
+                user={user}
+                appName={settings.identity.appName}
+              />
+            ) : active === 'pengaturan' ? (
               <SettingsPage
                 settings={settings}
                 onSave={handleSaveSettings}

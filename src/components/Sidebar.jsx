@@ -56,17 +56,25 @@ export default function Sidebar({ active, onNavigate, open, onClose, user, onLog
         </nav>
 
         <div className="sidebar-footer">
-          {footerMenu.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="nav-item"
-              onClick={() => onNavigate(item.id)}
-            >
-              <Icon name={item.icon} size={20} weight={460} />
-              <span>{item.label}</span>
-            </button>
-          ))}
+          {footerMenu.map((item) => {
+            const isActive = active === item.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`nav-item ${isActive ? 'is-active' : ''}`}
+                onClick={() => onNavigate(item.id)}
+              >
+                <Icon
+                  name={item.icon}
+                  size={20}
+                  filled={isActive}
+                  weight={isActive ? 500 : 460}
+                />
+                <span>{item.label}</span>
+              </button>
+            )
+          })}
         </div>
       </aside>
     </>

@@ -10,7 +10,10 @@ export default function StatCard({ stat }) {
         </span>
       </header>
       <p className="stat-value">{stat.value}</p>
-      <p className={`stat-note note-${stat.noteTone}`}>{stat.note}</p>
+      <p className={`stat-note note-${stat.noteTone}`}>
+        {stat.noteIcon && <Icon name={stat.noteIcon} size={15} filled weight={500} />}
+        {stat.note}
+      </p>
     </article>
   )
 }

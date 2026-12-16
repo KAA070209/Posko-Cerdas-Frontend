@@ -290,6 +290,56 @@ export const peringatanStok = [
   },
 ]
 
+export const penggunaPeranRows = [
+  {
+    id: 'USR-01',
+    nama: 'Admin Sistem',
+    email: 'admin@poskocerdas.id',
+    peran: 'Admin',
+    posko: 'Pusat Kendali',
+    status: 'Aktif',
+    loginTerakhir: 'Hari ini, 14:30 WIB',
+  },
+  {
+    id: 'USR-02',
+    nama: 'Bu Ratna',
+    email: 'ratna@poskocerdas.id',
+    peran: 'Koordinator Posko',
+    posko: 'Posko Utama Sektor A',
+    status: 'Aktif',
+    loginTerakhir: 'Hari ini, 14:15 WIB',
+  },
+  {
+    id: 'USR-03',
+    nama: 'Pak Hendra',
+    email: 'hendra@poskocerdas.id',
+    peran: 'Koordinator Posko',
+    posko: 'Posko B - Balai Warga',
+    status: 'Aktif',
+    loginTerakhir: 'Hari ini, 13:50 WIB',
+  },
+  {
+    id: 'USR-04',
+    nama: 'Budi Santoso',
+    email: 'budi.relawan@poskocerdas.id',
+    peran: 'Relawan',
+    posko: 'Sektor A - Dusun Melati',
+    status: 'Aktif',
+    loginTerakhir: 'Hari ini, 14:20 WIB',
+  },
+  {
+    id: 'USR-05',
+    nama: 'Depot Air Sumber Jaya',
+    email: 'sumberjaya@umkm.id',
+    peran: 'Pemasok UMKM',
+    posko: 'Sektor A (3 km)',
+    status: 'Aktif',
+    loginTerakhir: 'Kemarin, 18:05 WIB',
+  },
+]
+
+export const penggunaPeranTotal = 24
+
 export const stokLogistikRows = [
   {
     id: 'STK-01',

@@ -1,8 +1,18 @@
 import { useState } from 'react'
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
+import ProfileMenu from './ProfileMenu.jsx'
 
-export default function Topbar({ query, onQueryChange, onMenu, onAssistant, appName = 'Posko Cerdas', user }) {
+export default function Topbar({
+  query,
+  onQueryChange,
+  onMenu,
+  onAssistant,
+  onNavigate,
+  onLogout,
+  appName = 'Posko Cerdas',
+  user,
+}) {
   const [notifOpen, setNotifOpen] = useState(false)
   const [brandFirst, ...brandRest] = appName.trim().split(/\s+/)
   const brandSecond = brandRest.join(' ')
@@ -68,9 +78,15 @@ export default function Topbar({ query, onQueryChange, onMenu, onAssistant, appN
             </div>
           )}
         </div>
-        <span className="topbar-user" title={user ? `${user.name} — ${user.roleLabel}` : ''}>
-          <Avatar className="topbar-avatar" />
-        </span>
+        <ProfileMenu
+          className="topbar-user"
+          label="Menu profil"
+          title={user ? `${user.name} — ${user.roleLabel}` : undefined}
+          onNavigate={onNavigate}
+          onLogout={onLogout}
+        >
+          <Avatar className="topbar-avatar" src={user?.avatar} />
+        </ProfileMenu>
       </div>
     </header>
   )

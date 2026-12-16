@@ -1,5 +1,6 @@
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
+import ProfileMenu from './ProfileMenu.jsx'
 
 const mainMenu = [
   { id: 'ringkasan', label: 'Ringkasan Master', icon: 'grid_view' },
@@ -21,15 +22,21 @@ export default function Sidebar({ active, onNavigate, open, onClose, user, onLog
     <>
       <div className={`sidebar-scrim ${open ? 'is-open' : ''}`} onClick={onClose} />
       <aside className={`sidebar ${open ? 'is-open' : ''}`}>
-        <div className="profile-card">
-          <Avatar className="profile-avatar" />
+        <ProfileMenu
+          className="profile-card profile-trigger"
+          label="Menu profil"
+          onNavigate={onNavigate}
+          onLogout={onLogout}
+        >
+          <Avatar className="profile-avatar" src={user?.avatar} />
           <div className="profile-meta">
             <span className="profile-name">{user?.name ?? 'Tamu'}</span>
             <span className="profile-role">
               {user ? `${user.roleLabel} • ${user.scope}` : 'Belum masuk'}
             </span>
           </div>
-        </div>
+          <Icon name="expand_more" size={18} weight={460} className="profile-chevron" />
+        </ProfileMenu>
 
         <nav className="nav">
           {mainMenu.map((item) => {
@@ -60,12 +67,6 @@ export default function Sidebar({ active, onNavigate, open, onClose, user, onLog
               <span>{item.label}</span>
             </button>
           ))}
-          {onLogout && (
-            <button type="button" className="nav-item nav-item-logout" onClick={onLogout}>
-              <Icon name="logout" size={20} weight={460} />
-              <span>Keluar</span>
-            </button>
-          )}
         </div>
       </aside>
     </>

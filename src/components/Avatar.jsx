@@ -1,8 +1,16 @@
 import { useId } from 'react'
 
-export default function Avatar({ className = '' }) {
+export default function Avatar({ className = '', src }) {
   const uid = useId().replace(/:/g, '')
   const bgId = `avatar-bg-${uid}`
+
+  if (src) {
+    return (
+      <span className={`avatar ${className}`} aria-hidden="true">
+        <img className="avatar-img" src={src} alt="" />
+      </span>
+    )
+  }
 
   return (
     <span className={`avatar ${className}`} aria-hidden="true">

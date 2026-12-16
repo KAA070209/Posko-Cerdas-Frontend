@@ -5,6 +5,7 @@ import StatCard from './components/StatCard.jsx'
 import MasterTable from './components/MasterTable.jsx'
 import BottomPanels from './components/BottomPanels.jsx'
 import SettingsPage from './components/SettingsPage.jsx'
+import AccountSettingsPage from './components/AccountSettingsPage.jsx'
 import KatalogPemasokPage from './components/KatalogPemasokPage.jsx'
 import StokLogistikPage from './components/StokLogistikPage.jsx'
 import PenggunaPeranPage from './components/PenggunaPeranPage.jsx'
@@ -15,7 +16,7 @@ import RegisterPage from './components/RegisterPage.jsx'
 import Icon from './components/Icon.jsx'
 import { stats } from './data.js'
 import { clearSettings, loadSettings, saveSettings, themeById } from './settings.js'
-import { clearSession, loadSession, saveSession } from './auth.js'
+import { clearSession, loadSession, saveSession, updateSession } from './auth.js'
 
 export default function App() {
   const [user, setUser] = useState(loadSession)
@@ -56,6 +57,7 @@ export default function App() {
     if (
       id !== 'ringkasan' &&
       id !== 'pengaturan' &&
+      id !== 'akun' &&
       id !== 'pemasok' &&
       id !== 'stok' &&
       id !== 'pengguna' &&
@@ -75,6 +77,12 @@ export default function App() {
     setSettings(next)
     clearSettings()
     notify('Pengaturan dikembalikan ke nilai default')
+  }
+
+  const handleSaveAccount = (next) => {
+    setUser(next)
+    updateSession(next)
+    notify('Profil akun diperbarui')
   }
 
   const handleLogin = (account, remember) => {
@@ -155,6 +163,8 @@ export default function App() {
         onQueryChange={setQuery}
         onMenu={() => setSidebarOpen(true)}
         onAssistant={() => notify('Membuka Asisten AI Posko Cerdas')}
+        onNavigate={handleNavigate}
+        onLogout={handleLogout}
         appName={settings.identity.appName}
         user={user}
       />
@@ -176,6 +186,12 @@ export default function App() {
                 settings={settings}
                 onSave={handleSaveSettings}
                 onReset={handleResetSettings}
+                notify={notify}
+              />
+            ) : active === 'akun' ? (
+              <AccountSettingsPage
+                user={user}
+                onSave={handleSaveAccount}
                 notify={notify}
               />
             ) : active === 'pemasok' ? (

@@ -150,6 +150,26 @@ export function saveSession(account, remember = true) {
   }
 }
 
+export function updateSession(account) {
+  try {
+    for (const store of [window.localStorage, window.sessionStorage]) {
+      const raw = store.getItem(SESSION_KEY)
+      if (!raw) continue
+      const current = JSON.parse(raw)
+      store.setItem(
+        SESSION_KEY,
+        JSON.stringify({
+          ...current,
+          account,
+          signedInAt: current.signedInAt ?? Date.now(),
+        }),
+      )
+    }
+  } catch {
+    /* penyimpanan lokal tidak tersedia */
+  }
+}
+
 export function loadSession() {
   try {
     const raw =

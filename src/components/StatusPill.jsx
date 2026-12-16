@@ -5,12 +5,16 @@ const variants = {
   Aman: { tone: 'success', icon: 'check_circle' },
   Tersedia: { tone: 'success', icon: 'check_circle' },
   Terverifikasi: { tone: 'success', icon: 'verified' },
+  Berhasil: { tone: 'success', icon: 'check_circle' },
   Siaga: { tone: 'warning', icon: 'warning' },
   Penting: { tone: 'warning', icon: 'warning' },
   'Perlu Perhatian': { tone: 'warning', icon: 'warning' },
+  'Perlu Tinjau': { tone: 'warning', icon: 'warning' },
   Kritis: { tone: 'danger', icon: 'error' },
   Nonaktif: { tone: 'danger', icon: 'cancel' },
+  Gagal: { tone: 'danger', icon: 'error' },
   Bertugas: { tone: 'info', icon: 'schedule' },
+  Tercatat: { tone: 'info', icon: 'info' },
 }
 
 export default function StatusPill({ status, withIcon = true }) {

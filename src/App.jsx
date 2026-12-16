@@ -10,6 +10,7 @@ import KatalogPemasokPage from './components/KatalogPemasokPage.jsx'
 import StokLogistikPage from './components/StokLogistikPage.jsx'
 import PenggunaPeranPage from './components/PenggunaPeranPage.jsx'
 import ManajemenPoskoPage from './components/ManajemenPoskoPage.jsx'
+import AuditLogPage from './components/AuditLogPage.jsx'
 import LandingPage from './components/LandingPage.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import RegisterPage from './components/RegisterPage.jsx'
@@ -61,7 +62,8 @@ export default function App() {
       id !== 'pemasok' &&
       id !== 'stok' &&
       id !== 'pengguna' &&
-      id !== 'posko'
+      id !== 'posko' &&
+      id !== 'audit'
     ) {
       notify(`Menu ${id} sedang disiapkan pada prototipe ini`)
     }
@@ -202,6 +204,8 @@ export default function App() {
               <PenggunaPeranPage query={query} onQueryChange={setQuery} notify={notify} />
             ) : active === 'posko' ? (
               <ManajemenPoskoPage query={query} onQueryChange={setQuery} notify={notify} />
+            ) : active === 'audit' ? (
+              <AuditLogPage query={query} onQueryChange={setQuery} notify={notify} />
             ) : (
               <>
                 <div className="page-head">
@@ -216,7 +220,7 @@ export default function App() {
                     <button
                       type="button"
                       className="btn btn-outline"
-                      onClick={() => notify('Membuka Audit Log Sistem')}
+                      onClick={() => handleNavigate('audit')}
                     >
                       <Icon name="history" size={18} weight={450} />
                       Audit Log Sistem

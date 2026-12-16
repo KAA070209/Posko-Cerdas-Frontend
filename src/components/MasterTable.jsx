@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { tabs, tableConfig } from '../data.js'
+import ActionMenu from './ActionMenu.jsx'
 import Icon from './Icon.jsx'
 import StatusPill from './StatusPill.jsx'
 
@@ -57,22 +58,22 @@ export default function MasterTable({ query, onAction }) {
                   </td>
                 ))}
                 <td className="col-actions">
-                  <div className="row-actions">
-                    <button
-                      type="button"
-                      className="btn btn-outline btn-sm"
-                      onClick={() => onAction(`Membuka formulir edit ${row.id}`)}
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-outline btn-sm btn-danger"
-                      onClick={() => onAction(`Data ${row.id} tidak dapat dihapus`)}
-                    >
-                      Hapus
-                    </button>
-                  </div>
+                  <ActionMenu
+                    label={`Aksi ${row.id}`}
+                    items={[
+                      {
+                        label: 'Edit',
+                        icon: 'edit',
+                        onClick: () => onAction(`Membuka formulir edit ${row.id}`),
+                      },
+                      {
+                        label: 'Hapus',
+                        icon: 'delete',
+                        danger: true,
+                        onClick: () => onAction(`Data ${row.id} tidak dapat dihapus`),
+                      },
+                    ]}
+                  />
                 </td>
               </tr>
             ))}

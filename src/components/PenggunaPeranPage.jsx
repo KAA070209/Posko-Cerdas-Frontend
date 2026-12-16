@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { penggunaPeranRows, penggunaPeranTotal } from '../data.js'
+import ActionMenu from './ActionMenu.jsx'
 import Icon from './Icon.jsx'
 import StatCard from './StatCard.jsx'
 import StatusPill from './StatusPill.jsx'
@@ -241,22 +242,22 @@ export default function PenggunaPeranPage({ query, onQueryChange, notify }) {
                     </td>
                     <td className="pengguna-login">{row.loginTerakhir}</td>
                     <td className="col-actions">
-                      <div className="row-actions">
-                        <button
-                          type="button"
-                          className="btn btn-outline btn-sm btn-info"
-                          onClick={() => notify(`Membuka pengaturan peran untuk ${row.nama}`)}
-                        >
-                          Ubah Peran
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-outline btn-sm"
-                          onClick={() => notify(`Membuka formulir edit ${row.nama}`)}
-                        >
-                          Edit
-                        </button>
-                      </div>
+                      <ActionMenu
+                        label={`Aksi ${row.nama}`}
+                        items={[
+                          {
+                            label: 'Ubah Peran',
+                            icon: 'manage_accounts',
+                            onClick: () =>
+                              notify(`Membuka pengaturan peran untuk ${row.nama}`),
+                          },
+                          {
+                            label: 'Edit',
+                            icon: 'edit',
+                            onClick: () => notify(`Membuka formulir edit ${row.nama}`),
+                          },
+                        ]}
+                      />
                     </td>
                   </tr>
                 )

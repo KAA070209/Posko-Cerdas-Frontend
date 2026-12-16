@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { stokLogistikRows, stokLogistikTotal, stokMutasiRows } from '../data.js'
+import ActionMenu from './ActionMenu.jsx'
 import Icon from './Icon.jsx'
 import StatCard from './StatCard.jsx'
 import StatusPill from './StatusPill.jsx'
@@ -278,22 +279,23 @@ export default function StokLogistikPage({ query, onQueryChange, notify }) {
                       />
                     </td>
                     <td className="col-actions">
-                      <div className="row-actions">
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          onClick={() => notify(`Membuka formulir Update stok ${row.nama}`)}
-                        >
-                          Update
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-outline btn-sm"
-                          onClick={() => notify(`Membuka riwayat ${row.nama} di ${row.posko}`)}
-                        >
-                          Riwayat
-                        </button>
-                      </div>
+                      <ActionMenu
+                        label={`Aksi ${row.nama}`}
+                        items={[
+                          {
+                            label: 'Update',
+                            icon: 'edit',
+                            onClick: () =>
+                              notify(`Membuka formulir Update stok ${row.nama}`),
+                          },
+                          {
+                            label: 'Riwayat',
+                            icon: 'history',
+                            onClick: () =>
+                              notify(`Membuka riwayat ${row.nama} di ${row.posko}`),
+                          },
+                        ]}
+                      />
                     </td>
                   </tr>
                 )

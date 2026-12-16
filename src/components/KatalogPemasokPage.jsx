@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { pemasokKatalogRows } from '../data.js'
+import ActionMenu from './ActionMenu.jsx'
 import Icon from './Icon.jsx'
 import StatCard from './StatCard.jsx'
 import StatusPill from './StatusPill.jsx'
@@ -237,31 +238,27 @@ export default function KatalogPemasokPage({ query, onQueryChange, notify }) {
                     <StatusPill status={row.status} />
                   </td>
                   <td className="col-actions">
-                    <div className="row-actions">
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-sm"
-                        onClick={() => notify(`Membuka formulir edit ${row.nama}`)}
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-sm btn-info"
-                        onClick={() => notify(`Membuka kelola item untuk ${row.nama}`)}
-                      >
-                        Kelola Item
-                      </button>
-                      <button
-                        type="button"
-                        className={`btn btn-outline btn-sm ${
-                          row.status === 'Aktif' ? 'btn-danger' : 'btn-success'
-                        }`}
-                        onClick={() => toggleStatus(row)}
-                      >
-                        {row.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}
-                      </button>
-                    </div>
+                    <ActionMenu
+                      label={`Aksi ${row.nama}`}
+                      items={[
+                        {
+                          label: 'Edit',
+                          icon: 'edit',
+                          onClick: () => notify(`Membuka formulir edit ${row.nama}`),
+                        },
+                        {
+                          label: 'Kelola Item',
+                          icon: 'inventory_2',
+                          onClick: () => notify(`Membuka kelola item untuk ${row.nama}`),
+                        },
+                        {
+                          label: row.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan',
+                          icon: row.status === 'Aktif' ? 'block' : 'check_circle',
+                          danger: row.status === 'Aktif',
+                          onClick: () => toggleStatus(row),
+                        },
+                      ]}
+                    />
                   </td>
                 </tr>
               ))}

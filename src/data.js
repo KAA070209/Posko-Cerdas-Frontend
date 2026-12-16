@@ -289,3 +289,93 @@ export const peringatanStok = [
     tone: 'warning',
   },
 ]
+
+export const stokLogistikRows = [
+  {
+    id: 'STK-01',
+    nama: 'Air Minum Kemasan',
+    kategori: 'Pangan & Air',
+    posko: 'Posko B - Balai Warga',
+    jumlah: '180 Liter',
+    level: 60,
+    ambang: '300 L',
+    kedaluwarsa: '-',
+    status: 'Kritis',
+  },
+  {
+    id: 'STK-02',
+    nama: 'Air Minum Kemasan',
+    kategori: 'Pangan & Air',
+    posko: 'Posko Utama Sektor A',
+    jumlah: '1.200 L',
+    level: 100,
+    ambang: '300 L',
+    kedaluwarsa: '-',
+    status: 'Aman',
+  },
+  {
+    id: 'STK-03',
+    nama: 'Makanan Siap Saji',
+    kategori: 'Pangan & Air',
+    posko: 'Posko RW 04',
+    jumlah: '135 porsi',
+    level: 45,
+    ambang: '200 porsi',
+    kedaluwarsa: '2 hari',
+    status: 'Perlu Perhatian',
+  },
+  {
+    id: 'STK-04',
+    nama: 'Selimut Tebal',
+    kategori: 'Sandang & Tidur',
+    posko: 'Posko C - Gudang Serbaguna',
+    jumlah: '95 Unit',
+    level: 100,
+    ambang: '50 Unit',
+    kedaluwarsa: '-',
+    status: 'Aman',
+  },
+  {
+    id: 'STK-05',
+    nama: 'Paket Obat Umum & P3K',
+    kategori: 'Kesehatan',
+    posko: 'Posko Utama Sektor A',
+    jumlah: '54 Paket',
+    level: 72,
+    ambang: '75 Paket',
+    kedaluwarsa: '28 hari',
+    status: 'Perlu Perhatian',
+  },
+]
+
+export const stokLogistikTotal = 14
+
+export const stokMutasiRows = [
+  {
+    id: 'MUT-01',
+    waktu: '15 Mei 2025, 09:12',
+    barang: 'Air Minum Kemasan',
+    posko: 'Posko B - Balai Warga',
+    tipe: 'Keluar - Distribusi',
+    jumlah: '-150 L',
+    keterangan: 'Distribusi ke Dusun Melati atas persetujuan koordinator',
+  },
+  {
+    id: 'MUT-02',
+    waktu: '15 Mei 2025, 07:30',
+    barang: 'Selimut Tebal',
+    posko: 'Posko C - Gudang Serbaguna',
+    tipe: 'Masuk',
+    jumlah: '+40 Unit',
+    keterangan: 'Penerimaan donasi dari Toko Berkah',
+  },
+  {
+    id: 'MUT-03',
+    waktu: '14 Mei 2025, 16:45',
+    barang: 'Paket Obat Umum & P3K',
+    posko: 'Posko Utama Sektor A',
+    tipe: 'Penyesuaian',
+    jumlah: '-3 Paket',
+    keterangan: 'Koreksi hasil stok opname',
+  },
+]

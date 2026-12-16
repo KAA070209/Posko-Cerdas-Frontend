@@ -7,6 +7,7 @@ const variants = {
   Terverifikasi: { tone: 'success', icon: 'verified' },
   Siaga: { tone: 'warning', icon: 'warning' },
   Penting: { tone: 'warning', icon: 'warning' },
+  'Perlu Perhatian': { tone: 'warning', icon: 'warning' },
   Kritis: { tone: 'danger', icon: 'error' },
   Nonaktif: { tone: 'danger', icon: 'cancel' },
   Bertugas: { tone: 'info', icon: 'schedule' },

@@ -6,6 +6,7 @@ import MasterTable from './components/MasterTable.jsx'
 import BottomPanels from './components/BottomPanels.jsx'
 import SettingsPage from './components/SettingsPage.jsx'
 import KatalogPemasokPage from './components/KatalogPemasokPage.jsx'
+import StokLogistikPage from './components/StokLogistikPage.jsx'
 import LandingPage from './components/LandingPage.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import RegisterPage from './components/RegisterPage.jsx'
@@ -50,7 +51,7 @@ export default function App() {
   const handleNavigate = (id) => {
     setActive(id)
     setSidebarOpen(false)
-    if (id !== 'ringkasan' && id !== 'pengaturan' && id !== 'pemasok') {
+    if (id !== 'ringkasan' && id !== 'pengaturan' && id !== 'pemasok' && id !== 'stok') {
       notify(`Menu ${id} sedang disiapkan pada prototipe ini`)
     }
   }
@@ -170,6 +171,8 @@ export default function App() {
               />
             ) : active === 'pemasok' ? (
               <KatalogPemasokPage query={query} onQueryChange={setQuery} notify={notify} />
+            ) : active === 'stok' ? (
+              <StokLogistikPage query={query} onQueryChange={setQuery} notify={notify} />
             ) : (
               <>
                 <div className="page-head">

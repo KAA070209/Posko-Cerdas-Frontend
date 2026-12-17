@@ -16,6 +16,7 @@ import PanduanAdminPage from './components/PanduanAdminPage.jsx'
 import LandingPage from './components/LandingPage.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import RegisterPage from './components/RegisterPage.jsx'
+import Modal from './components/Modal.jsx'
 import Icon from './components/Icon.jsx'
 import { stats } from './data.js'
 import { clearSettings, loadSettings, saveSettings, themeById } from './settings.js'
@@ -29,6 +30,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [toast, setToast] = useState('')
   const [settings, setSettings] = useState(loadSettings)
+  const [quickAddOpen, setQuickAddOpen] = useState(false)
   const timerRef = useRef(null)
 
   const notify = useCallback((message) => {
@@ -48,10 +50,10 @@ export default function App() {
     document.title = user
       ? settings.identity.appName
       : authView === 'register'
-        ? `Daftar â€¢ ${settings.identity.appName}`
+        ? `Daftar - ${settings.identity.appName}`
         : authView === 'login'
-          ? `Masuk â€¢ ${settings.identity.appName}`
-          : `${settings.identity.appName} â€” Koordinasi Bantuan Bencana & Pendanaan UMKM Lokal`
+          ? `Masuk - ${settings.identity.appName}`
+          : `${settings.identity.appName} - Koordinasi Bantuan Bencana & Pendanaan UMKM Lokal`
   }, [settings, user, authView])
 
   const handleNavigate = (id) => {
@@ -73,142 +75,48 @@ export default function App() {
     }
   }
 
-  const handleSaveSettings = (next) => {
-    setSettings(next)
-    saveSettings(next)
-    notify('Pengaturan disimpan dan diterapkan ke seluruh layar')
-  }
+  const handleSaveSettings = (next) => { setSettings(next); saveSettings(next); notify('Pengaturan disimpan dan diterapkan ke seluruh layar') }
+  const handleResetSettings = (next) => { setSettings(next); clearSettings(); notify('Pengaturan dikembalikan ke nilai default') }
+  const handleSaveAccount = (next) => { setUser(next); updateSession(next); notify('Profil akun diperbarui') }
+  const handleLogin = (account, remember) => { saveSession(account, remember); setUser(account); setAuthView('login'); setActive('ringkasan'); setQuery(''); window.scrollTo(0, 0) }
+  const handleLogout = () => { clearSession(); setUser(null); setAuthView('landing'); setActive('ringkasan'); setSidebarOpen(false); setToast(''); window.scrollTo(0, 0) }
+  const showRegister = () => { setAuthView('register'); window.scrollTo(0, 0) }
+  const showLogin = () => { setAuthView('login'); window.scrollTo(0, 0) }
+  const showLanding = () => { setAuthView('landing'); window.scrollTo(0, 0) }
 
-  const handleResetSettings = (next) => {
-    setSettings(next)
-    clearSettings()
-    notify('Pengaturan dikembalikan ke nilai default')
-  }
-
-  const handleSaveAccount = (next) => {
-    setUser(next)
-    updateSession(next)
-    notify('Profil akun diperbarui')
-  }
-
-  const handleLogin = (account, remember) => {
-    saveSession(account, remember)
-    setUser(account)
-    setAuthView('login')
-    setActive('ringkasan')
-    setQuery('')
-    window.scrollTo(0, 0)
-  }
-
-  const handleLogout = () => {
-    clearSession()
-    setUser(null)
-    setAuthView('landing')
-    setActive('ringkasan')
-    setSidebarOpen(false)
-    setToast('')
-    window.scrollTo(0, 0)
-  }
-
-  const showRegister = () => {
-    setAuthView('register')
-    window.scrollTo(0, 0)
-  }
-
-  const showLogin = () => {
-    setAuthView('login')
-    window.scrollTo(0, 0)
-  }
-
-  const showLanding = () => {
-    setAuthView('landing')
-    window.scrollTo(0, 0)
-  }
+  const quickTargets = [
+    { id: 'posko', icon: 'home', label: 'Posko', desc: 'Tambah data posko baru' },
+    { id: 'stok', icon: 'inventory_2', label: 'Stok Logistik', desc: 'Tambah barang/stok' },
+    { id: 'relawan', icon: 'volunteer_activism', label: 'Relawan', desc: 'Tambah relawan baru' },
+    { id: 'pemasok', icon: 'storefront', label: 'Pemasok UMKM', desc: 'Tambah mitra pemasok' },
+    { id: 'pengguna', icon: 'group', label: 'Pengguna', desc: 'Tambah akun pengguna' },
+  ]
 
   if (!user) {
     if (authView === 'landing') {
-      return (
-        <div className="page-enter-soft" key="landing">
-          <LandingPage
-            appName={settings.identity.appName}
-            onLogin={showLogin}
-            onRegister={showRegister}
-          />
-        </div>
-      )
+      return <div className="page-enter-soft" key="landing"><LandingPage appName={settings.identity.appName} onLogin={showLogin} onRegister={showRegister} /></div>
     }
-
     if (authView === 'register') {
-      return (
-        <div className="page-enter-soft" key="register">
-          <RegisterPage
-            onBackToLogin={showLogin}
-            onHome={showLanding}
-            appName={settings.identity.appName}
-          />
-        </div>
-      )
+      return <div className="page-enter-soft" key="register"><RegisterPage onBackToLogin={showLogin} onHome={showLanding} appName={settings.identity.appName} /></div>
     }
-
-    return (
-      <div className="page-enter-soft" key="login">
-        <LoginPage
-          onLogin={handleLogin}
-          onRegister={showRegister}
-          onHome={showLanding}
-          appName={settings.identity.appName}
-        />
-      </div>
-    )
+    return <div className="page-enter-soft" key="login"><LoginPage onLogin={handleLogin} onRegister={showRegister} onHome={showLanding} appName={settings.identity.appName} /></div>
   }
 
   return (
     <div className="app page-enter-soft">
-      <Topbar
-        query={query}
-        onQueryChange={setQuery}
-        onMenu={() => setSidebarOpen(true)}
-        onAssistant={() => notify('Membuka Asisten AI Posko Cerdas')}
-        onNavigate={handleNavigate}
-        onLogout={handleLogout}
-        appName={settings.identity.appName}
-        user={user}
-      />
+      <Topbar query={query} onQueryChange={setQuery} onMenu={() => setSidebarOpen(true)} onAssistant={() => notify('Membuka Asisten AI Posko Cerdas')} onNavigate={handleNavigate} onLogout={handleLogout} appName={settings.identity.appName} user={user} />
 
       <div className="shell">
-        <Sidebar
-          active={active}
-          onNavigate={handleNavigate}
-          open={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
-          user={user}
-          onLogout={handleLogout}
-        />
+        <Sidebar active={active} onNavigate={handleNavigate} open={sidebarOpen} onClose={() => setSidebarOpen(false)} user={user} onLogout={handleLogout} />
 
         <main className="content">
           <div key={active} className="content-panel-enter">
             {active === 'panduan' ? (
-              <PanduanAdminPage
-                query={query}
-                onQueryChange={setQuery}
-                onNavigate={handleNavigate}
-                notify={notify}
-                user={user}
-                appName={settings.identity.appName}
-              />
+              <PanduanAdminPage query={query} onQueryChange={setQuery} onNavigate={handleNavigate} notify={notify} user={user} appName={settings.identity.appName} />
             ) : active === 'pengaturan' ? (
-              <SettingsPage
-                settings={settings}
-                onSave={handleSaveSettings}
-                onReset={handleResetSettings}
-                notify={notify}
-              />
+              <SettingsPage settings={settings} onSave={handleSaveSettings} onReset={handleResetSettings} notify={notify} />
             ) : active === 'akun' ? (
-              <AccountSettingsPage
-                user={user}
-                onSave={handleSaveAccount}
-                notify={notify}
-              />
+              <AccountSettingsPage user={user} onSave={handleSaveAccount} notify={notify} />
             ) : active === 'pemasok' ? (
               <KatalogPemasokPage query={query} onQueryChange={setQuery} notify={notify} />
             ) : active === 'stok' ? (
@@ -226,25 +134,14 @@ export default function App() {
                 <div className="page-head">
                   <div>
                     <h1 className="page-title">Dashboard Admin &amp; Data Master</h1>
-                    <p className="page-subtitle">
-                      Pengelolaan data posko, stok logistik, relawan, pemasok UMKM lokal, dan
-                      pengguna sistem.
-                    </p>
+                    <p className="page-subtitle">Pengelolaan data posko, stok logistik, relawan, pemasok UMKM lokal, dan pengguna sistem.</p>
                   </div>
                   <div className="page-actions">
-                    <button
-                      type="button"
-                      className="btn btn-outline"
-                      onClick={() => handleNavigate('audit')}
-                    >
+                    <button type="button" className="btn btn-outline" onClick={() => handleNavigate('audit')}>
                       <Icon name="history" size={18} weight={450} />
                       Audit Log Sistem
                     </button>
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={() => notify('Membuka formulir data baru')}
-                    >
+                    <button type="button" className="btn btn-primary" onClick={() => setQuickAddOpen(true)}>
                       <Icon name="add" size={19} weight={600} />
                       Tambah Data Baru
                     </button>
@@ -253,9 +150,7 @@ export default function App() {
 
                 <section className="stats-grid">
                   {stats.map((stat) => (
-                    <div key={stat.id} className="stagger-item">
-                      <StatCard stat={stat} />
-                    </div>
+                    <div key={stat.id} className="stagger-item"><StatCard stat={stat} /></div>
                   ))}
                 </section>
 
@@ -268,10 +163,23 @@ export default function App() {
         </main>
       </div>
 
-      <div className={`toast ${toast ? 'is-visible' : ''}`} role="status" aria-live="polite">
-        {toast}
-      </div>
+      <Modal open={quickAddOpen} title="Tambah Data Baru" description="Pilih jenis data yang ingin ditambahkan. Anda akan diarahkan ke formulir yang sesuai." icon="add_circle" onClose={() => setQuickAddOpen(false)} width={560}
+        footer={<button type="button" className="btn btn-ghost" onClick={() => setQuickAddOpen(false)}>Tutup</button>}>
+        <div style={{ display: 'grid', gap: 10 }}>
+          {quickTargets.map((t) => (
+            <button key={t.id} type="button" className="action-menu-item" style={{ padding: '12px 12px', border: '1px solid var(--border)', borderRadius: 10, background: '#fff' }}
+              onClick={() => { setQuickAddOpen(false); handleNavigate(t.id); notify(`Gunakan tombol tambah pada halaman ${t.label}.`); }}>
+              <span className="settings-card-icon tone-blue" style={{ width: 36, height: 36 }}><Icon name={t.icon} size={18} /></span>
+              <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
+                <span style={{ fontWeight: 700, color: 'var(--navy)' }}>{t.label}</span>
+                <span style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 500 }}>{t.desc}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </Modal>
+
+      <div className={`toast ${toast ? 'is-visible' : ''}`} role="status" aria-live="polite">{toast}</div>
     </div>
   )
 }
-

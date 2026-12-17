@@ -1,6 +1,6 @@
 import Icon from './Icon.jsx'
 
-const summaryCards = [
+const buildSummaryCards = (pendingApprovalCount) => [
   {
     id: 'laporan',
     label: 'Laporan Masuk',
@@ -20,10 +20,10 @@ const summaryCards = [
   {
     id: 'persetujuan',
     label: 'Menunggu Persetujuan',
-    value: '3',
-    note: 'Wajib verifikasi manusia',
+    value: String(pendingApprovalCount),
+    note: pendingApprovalCount > 0 ? 'Wajib verifikasi manusia' : 'Tidak ada antrean',
     icon: 'hourglass_top',
-    tone: 'danger',
+    tone: pendingApprovalCount > 0 ? 'danger' : 'green',
   },
   {
     id: 'dana',
@@ -114,8 +114,9 @@ const statusIcon = {
   success: 'check_circle',
 }
 
-export default function KoordinatorDashboard({ query = '', onNavigate, notify }) {
+export default function KoordinatorDashboard({ query = '', onNavigate, notify, pendingApprovalCount = 0 }) {
   const q = query.trim().toLowerCase()
+  const summaryCards = buildSummaryCards(pendingApprovalCount)
   const filteredBoard = boardRows.filter((row) =>
     !q
       ? true
@@ -132,7 +133,7 @@ export default function KoordinatorDashboard({ query = '', onNavigate, notify })
 
   const openApprovals = () => {
     if (onNavigate) onNavigate('persetujuan')
-    else notify?.('Antrean persetujuan: 2 pengajuan menunggu verifikasi Anda')
+    else notify?.(`Antrean persetujuan: ${pendingApprovalCount} pengajuan menunggu verifikasi Anda`)
   }
 
   return (
@@ -151,7 +152,7 @@ export default function KoordinatorDashboard({ query = '', onNavigate, notify })
         <div className="page-actions">
           <button type="button" className="btn btn-primary coord-approve-btn" onClick={openApprovals}>
             <Icon name="rule" size={18} weight={500} />
-            Buka Antrean Persetujuan (3)
+            {pendingApprovalCount > 0 ? `Buka Antrean Persetujuan (${pendingApprovalCount})` : 'Buka Antrean Persetujuan'}
           </button>
         </div>
       </div>
@@ -297,7 +298,7 @@ export default function KoordinatorDashboard({ query = '', onNavigate, notify })
           <div className="coord-reports-foot">
             <button type="button" className="btn btn-primary coord-approve-full" onClick={openApprovals}>
               <Icon name="rule" size={18} weight={500} />
-              Buka Antrean Persetujuan
+              {pendingApprovalCount > 0 ? `Buka Antrean Persetujuan (${pendingApprovalCount})` : 'Buka Antrean Persetujuan'}
             </button>
           </div>
         </section>

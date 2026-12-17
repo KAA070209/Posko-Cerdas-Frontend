@@ -19,7 +19,7 @@ const footerMenu = [
 
 const coordinatorMainMenu = [
   { id: 'ringkasan', label: 'Beranda Koordinator', icon: 'dashboard' },
-  { id: 'persetujuan', label: 'Antrean Persetujuan', icon: 'fact_check', badge: 3 },
+  { id: 'persetujuan', label: 'Antrean Persetujuan', icon: 'fact_check', badgeKey: 'persetujuan' },
   { id: 'peta', label: 'Peta Situasi', icon: 'map' },
   { id: 'pengadaan', label: 'Pengadaan Lokal & Buku Dana', icon: 'storefront' },
   { id: 'jejak-agen', label: 'Jejak Agen & Anggaran Otonomi', icon: 'smart_toy' },
@@ -30,10 +30,11 @@ const coordinatorFooterMenu = [
   { id: 'pengaturan-posko', label: 'Pengaturan Posko', icon: 'tune' },
 ]
 
-export default function Sidebar({ active, onNavigate, open, onClose, user, onLogout }) {
+export default function Sidebar({ active, onNavigate, open, onClose, user, onLogout, pendingApprovalCount = 0 }) {
   const isCoordinator = user?.role === 'koordinator'
   const mainItems = isCoordinator ? coordinatorMainMenu : mainMenu
   const footerItems = isCoordinator ? coordinatorFooterMenu : footerMenu
+  const badges = { persetujuan: pendingApprovalCount }
 
   return (
     <>
@@ -73,6 +74,7 @@ export default function Sidebar({ active, onNavigate, open, onClose, user, onLog
         <nav className="nav">
           {mainItems.map((item) => {
             const isActive = active === item.id
+            const badgeValue = item.badgeKey ? badges[item.badgeKey] : item.badge
             return (
               <button
                 key={item.id}
@@ -82,7 +84,7 @@ export default function Sidebar({ active, onNavigate, open, onClose, user, onLog
               >
                 <Icon name={item.icon} size={20} filled={isActive} weight={isActive ? 500 : 460} />
                 <span className="nav-item-label">{item.label}</span>
-                {item.badge ? <span className="nav-badge">{item.badge}</span> : null}
+                {badgeValue > 0 ? <span className="nav-badge">{badgeValue}</span> : null}
               </button>
             )
           })}

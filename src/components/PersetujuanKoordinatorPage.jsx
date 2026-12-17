@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Icon from './Icon.jsx'
 import Modal from './Modal.jsx'
 
@@ -141,7 +141,7 @@ function matchesQuery(item, term) {
     .includes(term)
 }
 
-export default function PersetujuanKoordinatorPage({ query = '', notify }) {
+export default function PersetujuanKoordinatorPage({ query = '', notify, onPendingCountChange }) {
   const [activeTab, setActiveTab] = useState('menunggu')
   const [pending, setPending] = useState(initialPending)
   const [approved, setApproved] = useState(initialApproved)
@@ -162,6 +162,10 @@ export default function PersetujuanKoordinatorPage({ query = '', notify }) {
     }),
     [pending.length, approved.length, rejected.length, auto.length],
   )
+
+  useEffect(() => {
+    onPendingCountChange?.(pending.length)
+  }, [pending.length, onPendingCountChange])
 
   const filteredPending = useMemo(
     () => pending.filter((item) => matchesQuery(item, term)),
@@ -495,12 +499,14 @@ export default function PersetujuanKoordinatorPage({ query = '', notify }) {
     <div className="coord-page approval-page">
       <div className="coord-head approval-head">
         <div className="coord-head-main">
-          <div className="coord-alert-row">
-            <span className="coord-alert-chip">
-              <Icon name="warning" size={14} filled weight={550} />
-              {counts.menunggu} Keputusan Menunggu Persetujuan
-            </span>
-          </div>
+          {counts.menunggu > 0 && (
+            <div className="coord-alert-row">
+              <span className="coord-alert-chip">
+                <Icon name="warning" size={14} filled weight={550} />
+                {counts.menunggu} Keputusan Menunggu Persetujuan
+              </span>
+            </div>
+          )}
           <h1 className="page-title">Antrean Persetujuan</h1>
           <p className="page-subtitle approval-subtitle">
             Diurutkan berdasarkan tingkat urgensi dan dampak logistik lapangan (Human-in-the-Loop).

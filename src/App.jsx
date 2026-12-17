@@ -39,6 +39,7 @@ export default function App() {
   const [notifications, setNotifications] = useState(() =>
     user?.role === 'koordinator' ? notifikasiKoordinator : notifikasiAwal,
   )
+  const [pendingApprovalCount, setPendingApprovalCount] = useState(2)
   const timerRef = useRef(null)
 
   const notify = useCallback((message) => {
@@ -120,16 +121,16 @@ export default function App() {
       />
 
       <div className="shell">
-        <Sidebar active={active} onNavigate={handleNavigate} open={sidebarOpen} onClose={() => setSidebarOpen(false)} user={user} onLogout={handleLogout} />
+        <Sidebar active={active} onNavigate={handleNavigate} open={sidebarOpen} onClose={() => setSidebarOpen(false)} user={user} onLogout={handleLogout} pendingApprovalCount={pendingApprovalCount} />
 
         <main className="content">
           <div key={active} className="content-panel-enter">
             {active === 'panduan' ? (
               <PanduanAdminPage onNavigate={handleNavigate} notify={notify} onOpenAssistant={() => setAssistantOpen(true)} />
             ) : active === 'ringkasan' && user.role === 'koordinator' ? (
-              <KoordinatorDashboard query={query} onNavigate={handleNavigate} notify={notify} />
+              <KoordinatorDashboard query={query} onNavigate={handleNavigate} notify={notify} pendingApprovalCount={pendingApprovalCount} />
             ) : active === 'persetujuan' && user.role === 'koordinator' ? (
-              <PersetujuanKoordinatorPage query={query} notify={notify} />
+              <PersetujuanKoordinatorPage query={query} notify={notify} onPendingCountChange={setPendingApprovalCount} />
             ) : active === 'pengaturan' ? (
               <SettingsPage settings={settings} onSave={handleSaveSettings} onReset={handleResetSettings} notify={notify} />
             ) : active === 'akun' ? (

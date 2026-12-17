@@ -17,6 +17,7 @@ import LandingPage from './components/LandingPage.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import RegisterPage from './components/RegisterPage.jsx'
 import Modal from './components/Modal.jsx'
+import AIAssistant from './components/AIAssistant.jsx'
 import Icon from './components/Icon.jsx'
 import { stats } from './data.js'
 import { clearSettings, loadSettings, saveSettings, themeById } from './settings.js'
@@ -31,6 +32,7 @@ export default function App() {
   const [toast, setToast] = useState('')
   const [settings, setSettings] = useState(loadSettings)
   const [quickAddOpen, setQuickAddOpen] = useState(false)
+  const [assistantOpen, setAssistantOpen] = useState(false)
   const timerRef = useRef(null)
 
   const notify = useCallback((message) => {
@@ -60,16 +62,7 @@ export default function App() {
     setActive(id)
     setSidebarOpen(false)
     if (
-      id !== 'ringkasan' &&
-      id !== 'pengaturan' &&
-      id !== 'akun' &&
-      id !== 'pemasok' &&
-      id !== 'stok' &&
-      id !== 'pengguna' &&
-      id !== 'posko' &&
-      id !== 'relawan' &&
-      id !== 'audit' &&
-      id !== 'panduan'
+      id !== 'ringkasan' && id !== 'pengaturan' && id !== 'akun' && id !== 'pemasok' && id !== 'stok' && id !== 'pengguna' && id !== 'posko' && id !== 'relawan' && id !== 'audit' && id !== 'panduan'
     ) {
       notify(`Menu ${id} sedang disiapkan pada prototipe ini`)
     }
@@ -79,7 +72,7 @@ export default function App() {
   const handleResetSettings = (next) => { setSettings(next); clearSettings(); notify('Pengaturan dikembalikan ke nilai default') }
   const handleSaveAccount = (next) => { setUser(next); updateSession(next); notify('Profil akun diperbarui') }
   const handleLogin = (account, remember) => { saveSession(account, remember); setUser(account); setAuthView('login'); setActive('ringkasan'); setQuery(''); window.scrollTo(0, 0) }
-  const handleLogout = () => { clearSession(); setUser(null); setAuthView('landing'); setActive('ringkasan'); setSidebarOpen(false); setToast(''); window.scrollTo(0, 0) }
+  const handleLogout = () => { clearSession(); setUser(null); setAuthView('landing'); setActive('ringkasan'); setSidebarOpen(false); setToast(''); setAssistantOpen(false); window.scrollTo(0, 0) }
   const showRegister = () => { setAuthView('register'); window.scrollTo(0, 0) }
   const showLogin = () => { setAuthView('login'); window.scrollTo(0, 0) }
   const showLanding = () => { setAuthView('landing'); window.scrollTo(0, 0) }
@@ -93,18 +86,14 @@ export default function App() {
   ]
 
   if (!user) {
-    if (authView === 'landing') {
-      return <div className="page-enter-soft" key="landing"><LandingPage appName={settings.identity.appName} onLogin={showLogin} onRegister={showRegister} /></div>
-    }
-    if (authView === 'register') {
-      return <div className="page-enter-soft" key="register"><RegisterPage onBackToLogin={showLogin} onHome={showLanding} appName={settings.identity.appName} /></div>
-    }
+    if (authView === 'landing') return <div className="page-enter-soft" key="landing"><LandingPage appName={settings.identity.appName} onLogin={showLogin} onRegister={showRegister} /></div>
+    if (authView === 'register') return <div className="page-enter-soft" key="register"><RegisterPage onBackToLogin={showLogin} onHome={showLanding} appName={settings.identity.appName} /></div>
     return <div className="page-enter-soft" key="login"><LoginPage onLogin={handleLogin} onRegister={showRegister} onHome={showLanding} appName={settings.identity.appName} /></div>
   }
 
   return (
     <div className="app page-enter-soft">
-      <Topbar query={query} onQueryChange={setQuery} onMenu={() => setSidebarOpen(true)} onAssistant={() => notify('Membuka Asisten AI Posko Cerdas')} onNavigate={handleNavigate} onLogout={handleLogout} appName={settings.identity.appName} user={user} />
+      <Topbar query={query} onQueryChange={setQuery} onMenu={() => setSidebarOpen(true)} onAssistant={() => setAssistantOpen(true)} onNavigate={handleNavigate} onLogout={handleLogout} appName={settings.identity.appName} user={user} />
 
       <div className="shell">
         <Sidebar active={active} onNavigate={handleNavigate} open={sidebarOpen} onClose={() => setSidebarOpen(false)} user={user} onLogout={handleLogout} />
@@ -112,7 +101,7 @@ export default function App() {
         <main className="content">
           <div key={active} className="content-panel-enter">
             {active === 'panduan' ? (
-              <PanduanAdminPage query={query} onQueryChange={setQuery} onNavigate={handleNavigate} notify={notify} user={user} appName={settings.identity.appName} />
+              <PanduanAdminPage onNavigate={handleNavigate} notify={notify} onOpenAssistant={() => setAssistantOpen(true)} />
             ) : active === 'pengaturan' ? (
               <SettingsPage settings={settings} onSave={handleSaveSettings} onReset={handleResetSettings} notify={notify} />
             ) : active === 'akun' ? (
@@ -137,25 +126,12 @@ export default function App() {
                     <p className="page-subtitle">Pengelolaan data posko, stok logistik, relawan, pemasok UMKM lokal, dan pengguna sistem.</p>
                   </div>
                   <div className="page-actions">
-                    <button type="button" className="btn btn-outline" onClick={() => handleNavigate('audit')}>
-                      <Icon name="history" size={18} weight={450} />
-                      Audit Log Sistem
-                    </button>
-                    <button type="button" className="btn btn-primary" onClick={() => setQuickAddOpen(true)}>
-                      <Icon name="add" size={19} weight={600} />
-                      Tambah Data Baru
-                    </button>
+                    <button type="button" className="btn btn-outline" onClick={() => handleNavigate('audit')}><Icon name="history" size={18} weight={450} />Audit Log Sistem</button>
+                    <button type="button" className="btn btn-primary" onClick={() => setQuickAddOpen(true)}><Icon name="add" size={19} weight={600} />Tambah Data Baru</button>
                   </div>
                 </div>
-
-                <section className="stats-grid">
-                  {stats.map((stat) => (
-                    <div key={stat.id} className="stagger-item"><StatCard stat={stat} /></div>
-                  ))}
-                </section>
-
+                <section className="stats-grid">{stats.map((stat) => (<div key={stat.id} className="stagger-item"><StatCard stat={stat} /></div>))}</section>
                 <MasterTable query={query} onAction={notify} />
-
                 <BottomPanels onAction={notify} onOpenCatalog={() => handleNavigate('pemasok')} />
               </>
             )}
@@ -178,6 +154,8 @@ export default function App() {
           ))}
         </div>
       </Modal>
+
+      <AIAssistant open={assistantOpen} onClose={() => setAssistantOpen(false)} settings={settings} user={user} onNavigate={handleNavigate} notify={notify} />
 
       <div className={`toast ${toast ? 'is-visible' : ''}`} role="status" aria-live="polite">{toast}</div>
     </div>

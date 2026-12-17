@@ -14,6 +14,7 @@ import RelawanPage from './components/RelawanPage.jsx'
 import AuditLogPage from './components/AuditLogPage.jsx'
 import PanduanAdminPage from './components/PanduanAdminPage.jsx'
 import KoordinatorDashboard from './components/KoordinatorDashboard.jsx'
+import PersetujuanKoordinatorPage from './components/PersetujuanKoordinatorPage.jsx'
 import LandingPage from './components/LandingPage.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import RegisterPage from './components/RegisterPage.jsx'
@@ -67,7 +68,7 @@ export default function App() {
     setActive(id)
     setSidebarOpen(false)
     if (
-      id !== 'ringkasan' && id !== 'pengaturan' && id !== 'akun' && id !== 'pemasok' && id !== 'stok' && id !== 'pengguna' && id !== 'posko' && id !== 'relawan' && id !== 'audit' && id !== 'panduan'
+      id !== 'ringkasan' && id !== 'pengaturan' && id !== 'akun' && id !== 'pemasok' && id !== 'stok' && id !== 'pengguna' && id !== 'posko' && id !== 'relawan' && id !== 'audit' && id !== 'panduan' && id !== 'persetujuan'
     ) {
       notify(`Menu ${id} sedang disiapkan pada prototipe ini`)
     }
@@ -127,6 +128,8 @@ export default function App() {
               <PanduanAdminPage onNavigate={handleNavigate} notify={notify} onOpenAssistant={() => setAssistantOpen(true)} />
             ) : active === 'ringkasan' && user.role === 'koordinator' ? (
               <KoordinatorDashboard query={query} onNavigate={handleNavigate} notify={notify} />
+            ) : active === 'persetujuan' && user.role === 'koordinator' ? (
+              <PersetujuanKoordinatorPage query={query} notify={notify} />
             ) : active === 'pengaturan' ? (
               <SettingsPage settings={settings} onSave={handleSaveSettings} onReset={handleResetSettings} notify={notify} />
             ) : active === 'akun' ? (

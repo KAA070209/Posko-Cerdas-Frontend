@@ -130,8 +130,10 @@ export default function KoordinatorDashboard({ query = '', onNavigate, notify })
           .includes(q),
   )
 
-  const openApprovals = () =>
-    notify?.('Antrean persetujuan: 3 pengajuan menunggu verifikasi Anda')
+  const openApprovals = () => {
+    if (onNavigate) onNavigate('persetujuan')
+    else notify?.('Antrean persetujuan: 2 pengajuan menunggu verifikasi Anda')
+  }
 
   return (
     <div className="coord-page">

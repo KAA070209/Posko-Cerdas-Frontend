@@ -345,6 +345,49 @@ export const peringatanStok = [
   },
 ]
 
+export const notifikasiAwal = [
+  {
+    id: 'NTF-01',
+    icon: 'warning',
+    tone: 'danger',
+    title: 'Stok kritis',
+    message: 'Air minum di Posko B tersisa 300L (di bawah ambang minimum).',
+    time: '5 menit lalu',
+    read: false,
+    target: 'stok',
+  },
+  {
+    id: 'NTF-02',
+    icon: 'inventory_2',
+    tone: 'amber',
+    title: 'Stok perlu perhatian',
+    message: 'Selimut di Posko RW 04 tersisa 60 unit, mendekati batas minimum.',
+    time: '20 menit lalu',
+    read: false,
+    target: 'stok',
+  },
+  {
+    id: 'NTF-03',
+    icon: 'storefront',
+    tone: 'green',
+    title: 'Pemasok terverifikasi',
+    message: 'Depot Air Sumber Jaya siap menerima permintaan suplai.',
+    time: '1 jam lalu',
+    read: true,
+    target: 'pemasok',
+  },
+  {
+    id: 'NTF-04',
+    icon: 'history',
+    tone: 'blue',
+    title: 'Aktivitas audit baru',
+    message: 'Ada 2 aktivitas yang perlu ditinjau oleh admin.',
+    time: 'Hari ini, 13:45',
+    read: true,
+    target: 'audit',
+  },
+]
+
 export const penggunaPeranRows = [
   {
     id: 'USR-01',

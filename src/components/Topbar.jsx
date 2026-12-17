@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
 import ProfileMenu from './ProfileMenu.jsx'
@@ -12,10 +12,39 @@ export default function Topbar({
   onLogout,
   appName = 'Posko Cerdas',
   user,
+  notifications = [],
+  onMarkAllRead,
+  onReadNotification,
+  onClearNotifications,
 }) {
   const [notifOpen, setNotifOpen] = useState(false)
+  const notifRef = useRef(null)
   const [brandFirst, ...brandRest] = appName.trim().split(/\s+/)
   const brandSecond = brandRest.join(' ')
+  const unreadCount = notifications.filter((n) => !n.read).length
+
+  useEffect(() => {
+    if (!notifOpen) return
+    const handlePointer = (event) => {
+      if (notifRef.current?.contains(event.target)) return
+      setNotifOpen(false)
+    }
+    const handleKey = (event) => {
+      if (event.key === 'Escape') setNotifOpen(false)
+    }
+    document.addEventListener('mousedown', handlePointer)
+    document.addEventListener('keydown', handleKey)
+    return () => {
+      document.removeEventListener('mousedown', handlePointer)
+      document.removeEventListener('keydown', handleKey)
+    }
+  }, [notifOpen])
+
+  const openNotification = (item) => {
+    onReadNotification?.(item.id)
+    if (item.target) onNavigate?.(item.target)
+    setNotifOpen(false)
+  }
 
   return (
     <header className="topbar">
@@ -59,22 +88,72 @@ export default function Topbar({
         >
           <Icon name="smart_toy" size={22} weight={500} />
         </button>
-        <div className="notif-wrap">
+        <div className="notif-wrap" ref={notifRef}>
           <button
             type="button"
-            className="icon-btn has-dot"
-            aria-label="Notifikasi"
+            className={`icon-btn ${unreadCount > 0 ? 'has-dot' : ''}`}
+            aria-label={unreadCount > 0 ? `Notifikasi, ${unreadCount} belum dibaca` : 'Notifikasi'}
             aria-expanded={notifOpen}
+            aria-haspopup="dialog"
             onClick={() => setNotifOpen((open) => !open)}
           >
-            <Icon name="notifications" size={22} weight={480} />
-            <span className="dot" />
+            <Icon name={unreadCount > 0 ? 'notifications_unread' : 'notifications'} size={22} weight={480} />
+            {unreadCount > 0 && <span className="notif-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>}
           </button>
           {notifOpen && (
-            <div className="notif-pop">
-              <p className="notif-title">Notifikasi</p>
-              <p className="notif-item">Stok air minum di Posko B kritis (300L tersisa).</p>
-              <p className="notif-item">2 komoditas berada di bawah ambang minimum.</p>
+            <div className="notif-pop" role="dialog" aria-label="Notifikasi">
+              <div className="notif-head">
+                <div>
+                  <p className="notif-title">Notifikasi</p>
+                  <p className="notif-subtitle">
+                    {unreadCount > 0 ? `${unreadCount} belum dibaca` : 'Semua sudah dibaca'}
+                  </p>
+                </div>
+                {unreadCount > 0 && (
+                  <button type="button" className="notif-link" onClick={onMarkAllRead}>
+                    Tandai dibaca
+                  </button>
+                )}
+              </div>
+
+              <div className="notif-list">
+                {notifications.length === 0 ? (
+                  <div className="notif-empty">
+                    <Icon name="notifications_off" size={22} className="notif-empty-icon" />
+                    <p className="notif-empty-title">Tidak ada notifikasi</p>
+                    <p className="notif-empty-text">Pembaruan penting akan muncul di sini.</p>
+                  </div>
+                ) : (
+                  notifications.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`notif-item ${item.read ? 'is-read' : 'is-unread'}`}
+                      onClick={() => openNotification(item)}
+                    >
+                      <span className={`notif-item-icon tone-${item.tone || 'blue'}`}>
+                        <Icon name={item.icon || 'notifications'} size={16} weight={500} />
+                      </span>
+                      <span className="notif-item-body">
+                        <span className="notif-item-top">
+                          <span className="notif-item-title">{item.title}</span>
+                          {!item.read && <span className="notif-unread-dot" aria-hidden="true" />}
+                        </span>
+                        <span className="notif-item-message">{item.message}</span>
+                        <span className="notif-item-time">{item.time}</span>
+                      </span>
+                    </button>
+                  ))
+                )}
+              </div>
+
+              {notifications.length > 0 && (
+                <div className="notif-foot">
+                  <button type="button" className="notif-link" onClick={onClearNotifications}>
+                    Bersihkan
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

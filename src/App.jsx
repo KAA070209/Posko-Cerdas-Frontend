@@ -19,7 +19,7 @@ import RegisterPage from './components/RegisterPage.jsx'
 import Modal from './components/Modal.jsx'
 import AIAssistant from './components/AIAssistant.jsx'
 import Icon from './components/Icon.jsx'
-import { stats } from './data.js'
+import { notifikasiAwal, stats } from './data.js'
 import { clearSettings, loadSettings, saveSettings, themeById } from './settings.js'
 import { clearSession, loadSession, saveSession, updateSession } from './auth.js'
 
@@ -33,6 +33,7 @@ export default function App() {
   const [settings, setSettings] = useState(loadSettings)
   const [quickAddOpen, setQuickAddOpen] = useState(false)
   const [assistantOpen, setAssistantOpen] = useState(false)
+  const [notifications, setNotifications] = useState(notifikasiAwal)
   const timerRef = useRef(null)
 
   const notify = useCallback((message) => {
@@ -73,6 +74,9 @@ export default function App() {
   const handleSaveAccount = (next) => { setUser(next); updateSession(next); notify('Profil akun diperbarui') }
   const handleLogin = (account, remember) => { saveSession(account, remember); setUser(account); setAuthView('login'); setActive('ringkasan'); setQuery(''); window.scrollTo(0, 0) }
   const handleLogout = () => { clearSession(); setUser(null); setAuthView('landing'); setActive('ringkasan'); setSidebarOpen(false); setToast(''); setAssistantOpen(false); window.scrollTo(0, 0) }
+  const handleMarkAllRead = () => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
+  const handleReadNotification = (id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))
+  const handleClearNotifications = () => { setNotifications([]); notify('Semua notifikasi dibersihkan') }
   const showRegister = () => { setAuthView('register'); window.scrollTo(0, 0) }
   const showLogin = () => { setAuthView('login'); window.scrollTo(0, 0) }
   const showLanding = () => { setAuthView('landing'); window.scrollTo(0, 0) }
@@ -93,7 +97,20 @@ export default function App() {
 
   return (
     <div className="app page-enter-soft">
-      <Topbar query={query} onQueryChange={setQuery} onMenu={() => setSidebarOpen(true)} onAssistant={() => setAssistantOpen(true)} onNavigate={handleNavigate} onLogout={handleLogout} appName={settings.identity.appName} user={user} />
+      <Topbar
+        query={query}
+        onQueryChange={setQuery}
+        onMenu={() => setSidebarOpen(true)}
+        onAssistant={() => setAssistantOpen(true)}
+        onNavigate={handleNavigate}
+        onLogout={handleLogout}
+        appName={settings.identity.appName}
+        user={user}
+        notifications={notifications}
+        onMarkAllRead={handleMarkAllRead}
+        onReadNotification={handleReadNotification}
+        onClearNotifications={handleClearNotifications}
+      />
 
       <div className="shell">
         <Sidebar active={active} onNavigate={handleNavigate} open={sidebarOpen} onClose={() => setSidebarOpen(false)} user={user} onLogout={handleLogout} />

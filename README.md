@@ -25,7 +25,8 @@ npm run preview
 - Layout login mobile khusus (≤680px): logo & judul di tengah, kartu form ringkas, tanpa panel navy, dan tautan "Daftar" di bagian bawah — siap untuk tampilan PWA (safe-area & `100dvh`).
 - Login dummy multi-peran (5 peran) dengan sesi tersimpan di `localStorage`/`sessionStorage` — belum memakai backend.
 - Sidebar navigasi dengan profil pengguna aktif (nama, peran, cakupan posko) dan tombol **Keluar**.
-- Topbar dengan pencarian global (memfilter tabel aktif), notifikasi, dan avatar.
+- Topbar dengan pencarian global (memfilter tabel aktif), notifikasi, dan avatar. Khusus role Koordinator ditambahkan ringkasan **Sisa Dana** dan tombol **Kill Switch** (dengan konfirmasi); tampilan admin tetap seperti semula.
+- Halaman **Beranda Koordinator** untuk role Koordinator Posko: kartu ringkasan laporan/kebutuhan/persetujuan/dana, status Agen AI, Papan Kebutuhan vs Pasokan, dan daftar Laporan Masuk Terbaru (dengan pencarian global).
 - 4 kartu ringkasan statistik.
 - Tabel data master dengan 5 tab: Posko, Stok Logistik, Relawan, Pemasok UMKM, Pengguna & Peran.
 - Aksi Edit/Hapus per baris dengan notifikasi toast.
@@ -73,11 +74,12 @@ src/
     KatalogPemasokPage.jsx
     SettingsPage.jsx
     PanduanAdminPage.jsx
+    KoordinatorDashboard.jsx
 ```
 
 ## Catatan
 
 - Ikon memakai **Material Symbols Rounded** (Google Fonts) agar gaya ikon navbar, sidebar, dan tombol seragam dengan desain referensi.
 - Data pada `src/data.js` masih dummy. Ganti sumber data dengan API backend saat integrasi.
-- Setelah login, dashboard masih menampilkan tampilan admin untuk semua peran (prototipe). Pemisahan menu/dashboard per peran dapat ditambahkan berikutnya.
+- Setelah login, role **Koordinator Posko** menampilkan Beranda Koordinator dengan sidebar khusus koordinator (Beranda Koordinator, Antrean Persetujuan, Peta Situasi, Pengadaan Lokal & Buku Dana, Jejak Agen & Anggaran Otonomi, Panduan Darurat, Pengaturan Posko) serta navbar admin ditambah Sisa Dana & Kill Switch; peran lain sementara masih memakai dashboard admin (prototipe). Pemisahan menu/dashboard per peran lainnya dapat ditambahkan berikutnya.
 - Login mobile sudah memakai `100dvh`, `env(safe-area-inset-bottom)`, dan `<meta name="theme-color">` agar nyaman saat dibuka sebagai PWA. Manifest + service worker belum ditambahkan.

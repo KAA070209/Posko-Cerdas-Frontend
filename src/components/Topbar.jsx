@@ -16,12 +16,19 @@ export default function Topbar({
   onMarkAllRead,
   onReadNotification,
   onClearNotifications,
+  funds = 42500000,
+  onKillSwitch,
 }) {
   const [notifOpen, setNotifOpen] = useState(false)
   const notifRef = useRef(null)
   const [brandFirst, ...brandRest] = appName.trim().split(/\s+/)
   const brandSecond = brandRest.join(' ')
   const unreadCount = notifications.filter((n) => !n.read).length
+  const isCoordinator = user?.role === 'koordinator'
+  const searchPlaceholder = isCoordinator
+    ? 'Cari posko, barang, atau laporan...'
+    : 'Cari posko, stok, atau UMKM...'
+  const formattedFunds = `Rp ${new Intl.NumberFormat('id-ID').format(Number(funds) || 0)}`
 
   useEffect(() => {
     if (!notifOpen) return
@@ -73,12 +80,33 @@ export default function Topbar({
           type="search"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Cari posko, stok, atau UMKM..."
-          aria-label="Cari posko, stok, atau UMKM"
+          placeholder={searchPlaceholder}
+          aria-label={searchPlaceholder}
         />
       </label>
 
       <div className="topbar-actions">
+        {isCoordinator && (
+          <>
+            <div className="topbar-funds" title="Sisa dana posko">
+              <Icon name="account_balance_wallet" size={18} weight={500} className="topbar-funds-icon" />
+              <span className="topbar-funds-text">
+                <span className="topbar-funds-label">Sisa Dana</span>
+                <span className="topbar-funds-value">{formattedFunds}</span>
+              </span>
+            </div>
+            <button
+              type="button"
+              className="kill-switch-btn"
+              onClick={onKillSwitch}
+              aria-label="Kill Switch"
+              title="Aktifkan Kill Switch"
+            >
+              <Icon name="power_settings_new" size={18} weight={550} />
+              <span className="kill-switch-label">Kill Switch</span>
+            </button>
+          </>
+        )}
         <button
           type="button"
           className="icon-btn assistant-btn"
@@ -164,7 +192,11 @@ export default function Topbar({
           onNavigate={onNavigate}
           onLogout={onLogout}
         >
-          <Avatar className="topbar-avatar" src={user?.avatar} />
+          {isCoordinator ? (
+            <span className="topbar-avatar-initials" aria-hidden="true">KP</span>
+          ) : (
+            <Avatar className="topbar-avatar" src={user?.avatar} />
+          )}
         </ProfileMenu>
       </div>
     </header>

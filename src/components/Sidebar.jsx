@@ -17,29 +17,61 @@ const footerMenu = [
   { id: 'pengaturan', label: 'Pengaturan Sistem', icon: 'settings' },
 ]
 
+const coordinatorMainMenu = [
+  { id: 'ringkasan', label: 'Beranda Koordinator', icon: 'dashboard' },
+  { id: 'persetujuan', label: 'Antrean Persetujuan', icon: 'fact_check', badge: 3 },
+  { id: 'peta', label: 'Peta Situasi', icon: 'map' },
+  { id: 'pengadaan', label: 'Pengadaan Lokal & Buku Dana', icon: 'storefront' },
+  { id: 'jejak-agen', label: 'Jejak Agen & Anggaran Otonomi', icon: 'smart_toy' },
+]
+
+const coordinatorFooterMenu = [
+  { id: 'panduan-darurat', label: 'Panduan Darurat', icon: 'help' },
+  { id: 'pengaturan-posko', label: 'Pengaturan Posko', icon: 'tune' },
+]
+
 export default function Sidebar({ active, onNavigate, open, onClose, user, onLogout }) {
+  const isCoordinator = user?.role === 'koordinator'
+  const mainItems = isCoordinator ? coordinatorMainMenu : mainMenu
+  const footerItems = isCoordinator ? coordinatorFooterMenu : footerMenu
+
   return (
     <>
       <div className={`sidebar-scrim ${open ? 'is-open' : ''}`} onClick={onClose} />
-      <aside className={`sidebar ${open ? 'is-open' : ''}`}>
+      <aside className={`sidebar ${isCoordinator ? 'is-coordinator' : ''} ${open ? 'is-open' : ''}`}>
         <ProfileMenu
           className="profile-card profile-trigger"
           label="Menu profil"
           onNavigate={onNavigate}
           onLogout={onLogout}
         >
-          <Avatar className="profile-avatar" src={user?.avatar} />
-          <div className="profile-meta">
-            <span className="profile-name">{user?.name ?? 'Tamu'}</span>
-            <span className="profile-role">
-              {user ? `${user.roleLabel} • ${user.scope}` : 'Belum masuk'}
-            </span>
-          </div>
-          <Icon name="expand_more" size={18} weight={460} className="profile-chevron" />
+          {isCoordinator ? (
+            <>
+              <span className="coord-side-avatar" aria-hidden="true">KP</span>
+              <div className="profile-meta">
+                <span className="profile-name">{user?.scope ?? 'Posko Utama Sektor A'}</span>
+                <span className="coord-agent-status">
+                  <span className="coord-agent-dot" aria-hidden="true" />
+                  Agen AI: Aktif
+                </span>
+              </div>
+            </>
+          ) : (
+            <>
+              <Avatar className="profile-avatar" src={user?.avatar} />
+              <div className="profile-meta">
+                <span className="profile-name">{user?.name ?? 'Tamu'}</span>
+                <span className="profile-role">
+                  {user ? `${user.roleLabel} • ${user.scope}` : 'Belum masuk'}
+                </span>
+              </div>
+              <Icon name="expand_more" size={18} weight={460} className="profile-chevron" />
+            </>
+          )}
         </ProfileMenu>
 
         <nav className="nav">
-          {mainMenu.map((item) => {
+          {mainItems.map((item) => {
             const isActive = active === item.id
             return (
               <button
@@ -49,14 +81,15 @@ export default function Sidebar({ active, onNavigate, open, onClose, user, onLog
                 onClick={() => onNavigate(item.id)}
               >
                 <Icon name={item.icon} size={20} filled={isActive} weight={isActive ? 500 : 460} />
-                <span>{item.label}</span>
+                <span className="nav-item-label">{item.label}</span>
+                {item.badge ? <span className="nav-badge">{item.badge}</span> : null}
               </button>
             )
           })}
         </nav>
 
         <div className="sidebar-footer">
-          {footerMenu.map((item) => {
+          {footerItems.map((item) => {
             const isActive = active === item.id
             return (
               <button
@@ -71,7 +104,7 @@ export default function Sidebar({ active, onNavigate, open, onClose, user, onLog
                   filled={isActive}
                   weight={isActive ? 500 : 460}
                 />
-                <span>{item.label}</span>
+                <span className="nav-item-label">{item.label}</span>
               </button>
             )
           })}

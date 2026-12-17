@@ -388,6 +388,49 @@ export const notifikasiAwal = [
   },
 ]
 
+export const notifikasiKoordinator = [
+  {
+    id: 'NTF-K01',
+    icon: 'warning',
+    tone: 'danger',
+    title: 'Laporan kritis masuk',
+    message: 'Dusun Melati: 450L air minum — skor 92 (Kritis).',
+    time: '3 menit lalu',
+    read: false,
+    target: 'ringkasan',
+  },
+  {
+    id: 'NTF-K02',
+    icon: 'fact_check',
+    tone: 'amber',
+    title: 'Persetujuan menunggu',
+    message: '3 pengajuan distribusi dan pembelian menunggu verifikasi Anda.',
+    time: '8 menit lalu',
+    read: false,
+    target: 'persetujuan',
+  },
+  {
+    id: 'NTF-K03',
+    icon: 'inventory_2',
+    tone: 'amber',
+    title: 'Kebutuhan belum terpenuhi',
+    message: 'Selimut di Posko RW 04 kurang 20 buah dari kebutuhan.',
+    time: '15 menit lalu',
+    read: false,
+    target: 'pengadaan',
+  },
+  {
+    id: 'NTF-K04',
+    icon: 'smart_toy',
+    tone: 'green',
+    title: 'Agen AI aktif',
+    message: 'Agen AI Level 1 berjalan dengan anggaran otonomi terbatas.',
+    time: '1 jam lalu',
+    read: true,
+    target: 'jejak-agen',
+  },
+]
+
 export const penggunaPeranRows = [
   {
     id: 'USR-01',

@@ -13,13 +13,14 @@ import ManajemenPoskoPage from './components/ManajemenPoskoPage.jsx'
 import RelawanPage from './components/RelawanPage.jsx'
 import AuditLogPage from './components/AuditLogPage.jsx'
 import PanduanAdminPage from './components/PanduanAdminPage.jsx'
+import KoordinatorDashboard from './components/KoordinatorDashboard.jsx'
 import LandingPage from './components/LandingPage.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import RegisterPage from './components/RegisterPage.jsx'
 import Modal from './components/Modal.jsx'
 import AIAssistant from './components/AIAssistant.jsx'
 import Icon from './components/Icon.jsx'
-import { notifikasiAwal, stats } from './data.js'
+import { notifikasiAwal, notifikasiKoordinator, stats } from './data.js'
 import { clearSettings, loadSettings, saveSettings, themeById } from './settings.js'
 import { clearSession, loadSession, saveSession, updateSession } from './auth.js'
 
@@ -32,8 +33,11 @@ export default function App() {
   const [toast, setToast] = useState('')
   const [settings, setSettings] = useState(loadSettings)
   const [quickAddOpen, setQuickAddOpen] = useState(false)
+  const [killSwitchOpen, setKillSwitchOpen] = useState(false)
   const [assistantOpen, setAssistantOpen] = useState(false)
-  const [notifications, setNotifications] = useState(notifikasiAwal)
+  const [notifications, setNotifications] = useState(() =>
+    user?.role === 'koordinator' ? notifikasiKoordinator : notifikasiAwal,
+  )
   const timerRef = useRef(null)
 
   const notify = useCallback((message) => {
@@ -72,8 +76,8 @@ export default function App() {
   const handleSaveSettings = (next) => { setSettings(next); saveSettings(next); notify('Pengaturan disimpan dan diterapkan ke seluruh layar') }
   const handleResetSettings = (next) => { setSettings(next); clearSettings(); notify('Pengaturan dikembalikan ke nilai default') }
   const handleSaveAccount = (next) => { setUser(next); updateSession(next); notify('Profil akun diperbarui') }
-  const handleLogin = (account, remember) => { saveSession(account, remember); setUser(account); setAuthView('login'); setActive('ringkasan'); setQuery(''); window.scrollTo(0, 0) }
-  const handleLogout = () => { clearSession(); setUser(null); setAuthView('landing'); setActive('ringkasan'); setSidebarOpen(false); setToast(''); setAssistantOpen(false); window.scrollTo(0, 0) }
+  const handleLogin = (account, remember) => { saveSession(account, remember); setUser(account); setNotifications(account.role === 'koordinator' ? notifikasiKoordinator : notifikasiAwal); setAuthView('login'); setActive('ringkasan'); setQuery(''); window.scrollTo(0, 0) }
+  const handleLogout = () => { clearSession(); setUser(null); setNotifications(notifikasiAwal); setAuthView('landing'); setActive('ringkasan'); setSidebarOpen(false); setToast(''); setAssistantOpen(false); setKillSwitchOpen(false); window.scrollTo(0, 0) }
   const handleMarkAllRead = () => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
   const handleReadNotification = (id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))
   const handleClearNotifications = () => { setNotifications([]); notify('Semua notifikasi dibersihkan') }
@@ -110,6 +114,8 @@ export default function App() {
         onMarkAllRead={handleMarkAllRead}
         onReadNotification={handleReadNotification}
         onClearNotifications={handleClearNotifications}
+        funds={42500000}
+        onKillSwitch={() => setKillSwitchOpen(true)}
       />
 
       <div className="shell">
@@ -119,6 +125,8 @@ export default function App() {
           <div key={active} className="content-panel-enter">
             {active === 'panduan' ? (
               <PanduanAdminPage onNavigate={handleNavigate} notify={notify} onOpenAssistant={() => setAssistantOpen(true)} />
+            ) : active === 'ringkasan' && user.role === 'koordinator' ? (
+              <KoordinatorDashboard query={query} onNavigate={handleNavigate} notify={notify} />
             ) : active === 'pengaturan' ? (
               <SettingsPage settings={settings} onSave={handleSaveSettings} onReset={handleResetSettings} notify={notify} />
             ) : active === 'akun' ? (
@@ -170,6 +178,36 @@ export default function App() {
             </button>
           ))}
         </div>
+      </Modal>
+
+      <Modal
+        open={killSwitchOpen}
+        title="Aktifkan Kill Switch?"
+        description="Seluruh proses otomatis AI Agent dan pengadaan akan dihentikan sementara sampai diaktifkan kembali."
+        icon="power_settings_new"
+        onClose={() => setKillSwitchOpen(false)}
+        width={480}
+        footer={
+          <>
+            <button type="button" className="btn btn-ghost" onClick={() => setKillSwitchOpen(false)}>Batal</button>
+            <button
+              type="button"
+              className="btn btn-danger-solid"
+              onClick={() => {
+                setKillSwitchOpen(false)
+                notify('Kill Switch diaktifkan — operasi otomatis dihentikan sementara')
+              }}
+            >
+              <Icon name="power_settings_new" size={18} weight={550} />
+              Aktifkan Kill Switch
+            </button>
+          </>
+        }
+      >
+        <p className="confirm-text">
+          Gunakan hanya saat keadaan darurat atau sistem perlu dihentikan segera. Tindakan ini akan
+          tercatat di <strong>Audit Log Sistem</strong>.
+        </p>
       </Modal>
 
       <AIAssistant open={assistantOpen} onClose={() => setAssistantOpen(false)} settings={settings} user={user} onNavigate={handleNavigate} notify={notify} />
